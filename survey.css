@@ -1,0 +1,54 @@
+/* 공통 색·문항 모양은 ../../styles.css 를 쓰고, 여기에는 설문 3종에만 필요한 것을 둔다. */
+.test-banner { margin: 0; padding: 8px 16px; background: var(--secondary); color: #0c141c; font-size: 13px; font-weight: 700; text-align: center; }
+
+.tiers { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.tiers li { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--low); border-radius: 12px; padding: 12px 14px; border: 1px solid transparent; }
+.tiers li.recommended { border-color: var(--primary-deep); }
+.tiers b { display: block; font-size: 15px; }
+.tiers small { display: block; color: var(--muted); font-size: 12px; }
+.tiers strong { color: var(--primary); font-size: 19px; white-space: nowrap; }
+.tiers em { font-style: normal; font-size: 11px; color: var(--on-primary); background: var(--primary); border-radius: 10px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+.perks { margin: 0 0 16px; padding-left: 20px; color: var(--muted); font-size: 14px; }
+
+.fakedoor { margin-top: 12px; background: var(--low); color: var(--text); border: 1px solid var(--primary-deep); }
+.fakedoor-note { margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; background: #a7cec91f; color: var(--secondary); font-size: 14px; }
+
+.trust { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.trust li { background: var(--low); border-radius: 12px; padding: 12px 8px; text-align: center; font-size: 13px; color: var(--muted); }
+.trust b { display: block; color: var(--primary); font-size: 15px; margin-bottom: 2px; }
+
+select {
+  width: 100%; background: var(--raised); color: var(--text); border: 1px solid #ffffff1f;
+  border-radius: 12px; padding: 10px 12px; font: inherit; min-height: 44px;
+}
+.price-grid { display: grid; gap: 8px; }
+.price-grid label { display: grid; grid-template-columns: 1fr 130px; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.q-help { margin: -6px 0 12px; color: var(--muted); font-size: 13px; }
+
+/* 결과 화면 */
+.role-card { margin-top: 18px; background: var(--low); border-radius: 18px; padding: 18px 16px; }
+.role-card h2 { margin: 0 0 4px; font-size: 18px; }
+.verdict { display: inline-block; margin: 6px 0 12px; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 14px; }
+.verdict.success { background: #a7cec9; color: #0c141c; }
+.verdict.hold { background: var(--primary); color: var(--on-primary); }
+.verdict.fail { background: var(--error); color: #3b0905; }
+.verdict.pending { background: var(--high); color: var(--muted); border: 1px solid #ffffff26; }
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.kpi { background: var(--raised); border-radius: 12px; padding: 10px 12px; }
+.kpi span { display: block; color: var(--muted); font-size: 12px; }
+.kpi strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.kpi small { display: block; color: var(--muted); font-size: 11px; }
+.gauge { position: relative; height: 12px; border-radius: 6px; background: var(--high); margin: 26px 0 30px; }
+.gauge i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 6px; background: var(--primary); }
+.gauge .ci { position: absolute; top: -4px; bottom: -4px; border: 1px solid var(--secondary); border-radius: 6px; }
+.gauge .mark { position: absolute; top: -18px; bottom: -18px; width: 0; border-left: 1px dashed var(--muted); }
+.gauge .mark.below b { top: auto; bottom: -4px; }
+.gauge .mark b { position: absolute; top: -2px; left: 4px; font-size: 11px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.funnel { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+.funnel th, .funnel td { padding: 6px 8px; border-bottom: 1px solid #ffffff14; text-align: right; white-space: nowrap; }
+.funnel th:first-child, .funnel td:first-child { text-align: left; }
+.funnel thead th { color: var(--muted); font-weight: 600; }
+.results-note { color: var(--muted); font-size: 13px; }
+.results main { max-width: 760px; }
+.comment { display: block; margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+footer { padding-bottom: 110px; }

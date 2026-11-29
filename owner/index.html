@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>너울 | 바·클럽 사장님 매장 운영·정산 설문</title>
+  <meta name="description" content="마감 정산과 단골 관리를 덜어 줄 매장 운영·정산 관리 도구를 준비합니다. 사장님 2분 설문.">
+  <meta name="theme-color" content="#0c141c">
+  <meta property="og:title" content="오늘 마감, 맞춰서 아침에 알려 드립니다">
+  <meta property="og:description" content="바·클럽 사장님을 위한 매장 운영·정산 관리 도구 · 2분 설문">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../survey.css?v=1">
+</head>
+<body data-role="owner" data-ab="on">
+  <header class="top">
+    <div class="brand">
+      <img src="../logo.svg" alt="너울 로고" width="48" height="48">
+      <span>매장 운영·정산 관리 도구 · 준비 중</span>
+    </div>
+    <span class="badge">사장님 대상</span>
+  </header>
+
+  <main>
+    <div id="landing">
+      <section class="hero">
+        <p class="eyebrow">✦ 바·클럽 사장님께</p>
+        <!-- A안: 마감 정산 / B안: 단골 관리. 가격·설문·디자인은 같고 가치 제안만 다르다. -->
+        <h1 data-variant="a">오늘 마감,<br><em>맞춰서 아침에</em><br>알려 드립니다</h1>
+        <h1 data-variant="b" hidden>단골이 끊기기 전에<br><em>먼저 알려</em><br>드립니다</h1>
+        <p class="lead" data-variant="a">POS 따로, 창고 따로, 현금통 따로 세고 계시죠? 지금 쓰는 POS는 그대로 두고, 재고·현금·근무 기록이 어긋난 곳만 찾아 드리는 도구를 준비하고 있습니다.</p>
+        <p class="lead" data-variant="b" hidden>요즘 안 보이는 단골, 언제부터였는지 아세요? 방문이 뜸해진 단골을 먼저 알려 드리고, 동의한 손님에게만 다시 오실 계기를 보내는 도구를 준비하고 있습니다.</p>
+        <button type="button" class="cta" data-cta="hero">2분 설문 참여하기 →</button>
+        <p class="hint">비용 없음 · 결제 정보 받지 않음 · 연락처는 선택</p>
+      </section>
+
+      <section aria-labelledby="pain-title">
+        <h2 id="pain-title">이런 일, 지난주에도 있으셨나요</h2>
+        <ul class="cards" data-variant="a">
+          <li><span aria-hidden="true">◒</span><div><h3>남은 병 수가 장부와 다를 때</h3><p>어디서 빠졌는지 창고와 바를 다시 확인합니다.</p></div></li>
+          <li><span aria-hidden="true">▤</span><div><h3>현금통과 POS 매출이 어긋날 때</h3><p>거스름돈, 외상, 누락을 기억에 의지해 되짚습니다.</p></div></li>
+          <li><span aria-hidden="true">☾</span><div><h3>마감 때문에 퇴근이 늦어질 때</h3><p>단체대화방 사진과 메모를 모아 다시 맞춥니다.</p></div></li>
+        </ul>
+        <ul class="cards" data-variant="b" hidden>
+          <li><span aria-hidden="true">◔</span><div><h3>자주 오던 손님이 안 보일 때</h3><p>몇 주가 지나서야 알아차리고, 그사이 매출이 빠집니다.</p></div></li>
+          <li><span aria-hidden="true">✉</span><div><h3>연락 방법이 흩어져 있을 때</h3><p>인스타그램, 단체대화방, 문자를 따로따로 씁니다.</p></div></li>
+          <li><span aria-hidden="true">▣</span><div><h3>맡겨 둔 술과 쿠폰을 놓칠 때</h3><p>종이 장부와 직원 기억에만 남아 있습니다.</p></div></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="solve-title">
+        <h2 id="solve-title">이렇게 덜어 드릴 계획입니다</h2>
+        <ul class="cards" data-variant="a">
+          <li><span aria-hidden="true">①</span><div><h3>재고 차이</h3><p>POS 판매 기록과 핵심 20품목 실사를 비교합니다.</p></div></li>
+          <li><span aria-hidden="true">②</span><div><h3>현금 차액</h3><p>권종별 개수만 입력하면 POS 현금 매출과 맞춰 봅니다.</p></div></li>
+          <li><span aria-hidden="true">③</span><div><h3>근무 기록</h3><p>QR 출퇴근과 마감 체크리스트를 PC 리포트로 봅니다.</p></div></li>
+        </ul>
+        <ul class="cards" data-variant="b" hidden>
+          <li><span aria-hidden="true">①</span><div><h3>방문 뜸해짐 알림</h3><p>평소 주기보다 늦어진 단골을 주간 리포트로 알려 드립니다.</p></div></li>
+          <li><span aria-hidden="true">②</span><div><h3>복귀 쿠폰</h3><p>받기로 동의한 손님에게만 매장 이름을 숨긴 문구로 보냅니다.</p></div></li>
+          <li><span aria-hidden="true">③</span><div><h3>키핑·등급</h3><p>맡겨 둔 술, 도장, 등급을 한 화면에서 관리합니다.</p></div></li>
+        </ul>
+      </section>
+
+      <section class="pilot" aria-labelledby="pilot-title">
+        <p class="eyebrow">유료 시범 계획 · 첫 3개 매장</p>
+        <h2 id="pilot-title">가격을 먼저 공개합니다</h2>
+        <ul class="tiers">
+          <li><div><b>소형</b><small>직원 3명 이하</small></div><strong>월 4.9만 원</strong></li>
+          <li class="recommended"><div><b>표준<em>추천</em></b><small>직원 4~9명</small></div><strong>월 9.9만 원</strong></li>
+          <li><div><b>대형·클럽</b><small>직원 10명 이상</small></div><strong>월 14.9만 원</strong></li>
+        </ul>
+        <ul class="perks">
+          <li>첫 달 불만족 시 환불 · 1년 결제 시 2개월 무료</li>
+          <li>지금 쓰는 POS는 그대로 사용합니다.</li>
+          <li>카메라·센서를 설치하지 않습니다.</li>
+        </ul>
+        <p class="note">아직 출시 전인 서비스입니다. 설문과 시범 신청만으로 결제나 계약이 생기지 않습니다.</p>
+        <button type="button" class="cta" data-cta="pricing">설문하고 유료 시범 신청하기 →</button>
+      </section>
+
+      <section aria-labelledby="trust-title">
+        <h2 id="trust-title">먼저 써 보고 있습니다</h2>
+        <ul class="trust">
+          <li><b>현장 매장</b>바 1곳에서 먼저 사용</li>
+          <li><b>POS 그대로</b>새 기계 없음</li>
+          <li><b>최소 수집</b>손님 사진·실명 없음</li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="survey" hidden aria-labelledby="survey-title">
+      <button type="button" class="link" id="back-home">← 소개로 돌아가기</button>
+      <h2 id="survey-title" tabindex="-1">사장님 매장 운영 설문</h2>
+      <p class="step-label" id="step-label" aria-live="polite"></p>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+      <form id="survey-form" novalidate>
+        <fieldset class="step" data-name="매장 정보">
+          <legend class="sr-only">매장 정보</legend>
+          <div class="q" data-required="position">
+            <p class="q-title">1. 매장에서 어떤 역할이신가요?</p>
+            <div class="options">
+              <label><input type="radio" name="position" value="대표">대표(사장)</label>
+              <label><input type="radio" name="position" value="운영 책임자">점장·운영 책임자</label>
+              <label><input type="radio" name="position" value="기타">기타</label>
+            </div>
+          </div>
+          <div class="q" data-required="venue">
+            <p class="q-title">2. 매장 형태는 무엇인가요?</p>
+            <div class="options">
+              <label><input type="radio" name="venue" value="클럽">클럽</label>
+              <label><input type="radio" name="venue" value="나이트">나이트</label>
+              <label><input type="radio" name="venue" value="포차·펍">포차·펍</label>
+              <label><input type="radio" name="venue" value="모던바">모던바</label>
+              <label><input type="radio" name="venue" value="혼술바">혼술바</label>
+              <label><input type="radio" name="venue" value="기타">기타</label>
+            </div>
+          </div>
+          <div class="q" data-required="staff">
+            <p class="q-title">3. 사장님 포함 함께 일하는 사람은 몇 명인가요?</p>
+            <div class="options">
+              <label><input type="radio" name="staff" value="3명 이하">3명 이하</label>
+              <label><input type="radio" name="staff" value="4~9명">4~9명</label>
+              <label><input type="radio" name="staff" value="10명 이상">10명 이상</label>
+            </div>
+          </div>
+          <div class="q" data-required="pos">
+            <p class="q-title">4. POS(주문·결제 기계)를 쓰고 계신가요?</p>
+            <div class="options">
+              <label><input type="radio" name="pos" value="사용">사용</label>
+              <label><input type="radio" name="pos" value="미사용">미사용</label>
+            </div>
+          </div>
+          <div class="q" data-required="adult">
+            <label class="check"><input type="checkbox" name="adult" value="확인">만 19세 이상입니다. (필수)</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-name="지난 한 달 마감과 단골" hidden>
+          <legend class="sr-only">지난 한 달 마감과 단골</legend>
+          <div class="q" data-required="close_time">
+            <p class="q-title">5. 어제(마지막 영업일) 마감에 걸린 시간은?</p>
+            <div class="options">
+              <label><input type="radio" name="close_time" value="30분 미만">30분 미만</label>
+              <label><input type="radio" name="close_time" value="30분~1시간">30분~1시간</label>
+              <label><input type="radio" name="close_time" value="1~2시간">1~2시간</label>
+              <label><input type="radio" name="close_time" value="2시간 이상">2시간 이상</label>
+            </div>
+          </div>
+          <div class="q" data-required="mismatch">
+            <p class="q-title">6. 최근 한 달, 재고나 현금이 장부와 안 맞은 적이 몇 번 있었나요?</p>
+            <div class="options">
+              <label><input type="radio" name="mismatch" value="0회">없음</label>
+              <label><input type="radio" name="mismatch" value="1~3회">1~3회</label>
+              <label><input type="radio" name="mismatch" value="4~8회">4~8회</label>
+              <label><input type="radio" name="mismatch" value="9회 이상">9회 이상</label>
+            </div>
+          </div>
+          <div class="q" data-required="found">
+            <p class="q-title">7. 그때 원인은 어떻게 찾으셨나요?</p>
+            <div class="options column">
+              <label><input type="radio" name="found" value="POS·장부 재확인">POS·장부를 다시 봤다</label>
+              <label><input type="radio" name="found" value="직원에게 확인">직원에게 물어봤다</label>
+              <label><input type="radio" name="found" value="다시 실사">재고·현금을 다시 셌다</label>
+              <label><input type="radio" name="found" value="못 찾음">못 찾고 넘어갔다</label>
+              <label><input type="radio" name="found" value="해당 없음">안 맞은 적이 없다</label>
+            </div>
+          </div>
+          <div class="q" data-required="regular_share">
+            <p class="q-title">8. 지난달 매출 중 단골(월 2회 이상 방문) 비중은 체감상?</p>
+            <div class="options">
+              <label><input type="radio" name="regular_share" value="20% 미만">20% 미만</label>
+              <label><input type="radio" name="regular_share" value="20~40%">20~40%</label>
+              <label><input type="radio" name="regular_share" value="40~60%">40~60%</label>
+              <label><input type="radio" name="regular_share" value="60% 이상">60% 이상</label>
+            </div>
+          </div>
+          <div class="q" data-required="churn_notice">
+            <p class="q-title">9. 최근 발길이 끊긴 단골을 언제 알아차리셨나요?</p>
+            <div class="options column">
+              <label><input type="radio" name="churn_notice" value="1주 안">1주 안에</label>
+              <label><input type="radio" name="churn_notice" value="한 달 안">한 달쯤 지나서</label>
+              <label><input type="radio" name="churn_notice" value="몇 달 뒤">몇 달 뒤에</label>
+              <label><input type="radio" name="churn_notice" value="모름">잘 모르겠다</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-name="비용과 유료 시범" hidden>
+          <legend class="sr-only">비용과 유료 시범</legend>
+          <div class="q" data-required="spend">
+            <p class="q-title">10. 지금 매장 운영·단골 관리에 매달 내는 돈은? (POS 제외)</p>
+            <div class="options">
+              <label><input type="radio" name="spend" value="0원">0원</label>
+              <label><input type="radio" name="spend" value="3만 원 미만">3만 원 미만</label>
+              <label><input type="radio" name="spend" value="3~10만 원">3~10만 원</label>
+              <label><input type="radio" name="spend" value="10만 원 이상">10만 원 이상</label>
+            </div>
+          </div>
+          <div class="q" data-required="price_cheap">
+            <p class="q-title">11. 이런 도구라면 월 얼마일 때 이렇게 느끼실까요?</p>
+            <p class="q-help">네 칸 모두 골라 주세요. 정답은 없습니다.</p>
+            <div class="price-grid">
+              <label>너무 싸서 품질이 의심된다
+                <select name="price_cheap"><option value="">선택</option><option>1만 원</option><option>2만 원</option><option>3만 원</option><option>5만 원</option><option>7만 원</option><option>10만 원</option><option>15만 원</option><option>20만 원 이상</option></select></label>
+              <label>싸다, 괜찮은 가격이다
+                <select name="price_good"><option value="">선택</option><option>1만 원</option><option>2만 원</option><option>3만 원</option><option>5만 원</option><option>7만 원</option><option>10만 원</option><option>15만 원</option><option>20만 원 이상</option></select></label>
+              <label>비싸지만 고려는 한다
+                <select name="price_high"><option value="">선택</option><option>1만 원</option><option>2만 원</option><option>3만 원</option><option>5만 원</option><option>7만 원</option><option>10만 원</option><option>15만 원</option><option>20만 원 이상</option></select></label>
+              <label>너무 비싸서 안 쓴다
+                <select name="price_too_high"><option value="">선택</option><option>1만 원</option><option>2만 원</option><option>3만 원</option><option>5만 원</option><option>7만 원</option><option>10만 원</option><option>15만 원</option><option>20만 원 이상</option></select></label>
+            </div>
+          </div>
+          <div class="q" data-required="pilot_tier">
+            <p class="q-title">12. 첫 3개 매장 유료 시범(첫 달 불만족 시 환불)에 신청하시겠어요?</p>
+            <div class="options column">
+              <label><input type="radio" name="pilot_tier" value="소형 4.9만" data-pilot>신청 · 소형 월 4.9만 원</label>
+              <label><input type="radio" name="pilot_tier" value="표준 9.9만" data-pilot>신청 · 표준 월 9.9만 원</label>
+              <label><input type="radio" name="pilot_tier" value="대형·클럽 14.9만" data-pilot>신청 · 대형·클럽 월 14.9만 원</label>
+              <label><input type="radio" name="pilot_tier" value="설명 듣고 결정">설명을 먼저 듣고 정할게요</label>
+              <label><input type="radio" name="pilot_tier" value="의향 없음">지금은 의향이 없어요</label>
+            </div>
+          </div>
+          <div class="q contact">
+            <p class="q-title">(선택) 시범 안내나 15분 인터뷰를 받으실 연락처</p>
+            <label for="nickname">호칭</label>
+            <input id="nickname" name="nickname" type="text" maxlength="30" autocomplete="nickname">
+            <label for="contact">전화번호 또는 이메일</label>
+            <input id="contact" name="contact" type="text" maxlength="80">
+            <label class="check"><input type="checkbox" name="consent" value="동의">아래 개인정보 안내를 읽었고, 연락처 수집·이용과 국외 저장에 동의합니다.</label>
+            <p class="note">연락처를 남기지 않으면 동의하지 않아도 제출할 수 있습니다.</p>
+          </div>
+          <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+
+        <p class="error" id="form-error" role="alert"></p>
+        <div class="nav">
+          <button type="button" class="ghost" id="prev">이전</button>
+          <button type="button" class="cta" id="next">다음</button>
+          <button type="submit" class="cta" id="submit">설문 제출하기</button>
+        </div>
+      </form>
+
+      <div id="done" hidden>
+        <h3 id="done-title" tabindex="-1"></h3>
+        <p id="done-copy"></p>
+      </div>
+      <script type="application/json" id="done-text">{
+        "title": "답변해 주셔서 감사합니다",
+        "copy": "사장님의 마감 이야기를 잘 받았습니다. 아직 준비 중인 서비스이며, 소식이 생기면 남겨 주신 연락처로만 안내드립니다.",
+        "pilot": "유료 시범 신청이 접수되었습니다. 아직 준비 중인 서비스라 지금 결제는 없습니다. 시범이 열리면 남겨 주신 연락처로 가장 먼저 연락드립니다."
+      }</script>
+    </section>
+
+    <details class="privacy">
+      <summary>개인정보 안내</summary>
+      <dl>
+        <dt>수집·이용 목적</dt><dd>매장 운영 실태 조사, 인터뷰와 유료 시범 안내</dd>
+        <dt>수집 항목</dt><dd>선택: 호칭, 전화번호 또는 이메일. 설문 답변과 방문 기록(임의 식별값, 유입 경로(UTM), 클릭 시각)은 이름 없이 저장합니다. 선택형 답변의 합계와 방문 수는 결과 화면에서 공개될 수 있으며, 호칭·연락처·임의 식별값은 공개하지 않습니다.</dd>
+        <dt>보유 기간</dt><dd><span data-op="keepUntil"></span>까지 보관 후 파기. 삭제를 요청하면 지체 없이 파기합니다.</dd>
+        <dt>동의 거부</dt><dd>연락처 수집에 동의하지 않아도 설문에 참여할 수 있습니다.</dd>
+        <dt>국외 저장</dt><dd>Google LLC(미국 등)의 Google 스프레드시트에 인터넷으로 전송·저장합니다. 원하지 않으면 연락처를 입력하지 마세요.</dd>
+        <dt>운영자·문의</dt><dd><span data-op="name"></span> · <a data-op="email" href="#"></a></dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer></footer>
+
+  <div class="sticky" id="sticky">
+    <button type="button" class="cta" data-cta="sticky">2분 설문 참여하기</button>
+  </div>
+
+  <script src="../config.js?v=1"></script>
+  <script src="../common.js?v=1"></script>
+</body>
+</html>

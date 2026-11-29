@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>너울 | 매장 직원 근무·마감 기록 설문</title>
+  <meta name="description" content="근무 희망, 마감 정산 기록을 10초로 줄이는 도구를 준비합니다. 매장 직원 1분 설문.">
+  <meta name="theme-color" content="#0c141c">
+  <meta property="og:title" content="마감 끝나고 또 세는 시간, 줄일 수 있을까요?">
+  <meta property="og:description" content="바·클럽 매장 직원을 위한 1분 설문">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../survey.css?v=1">
+</head>
+<body data-role="staff">
+  <header class="top">
+    <div class="brand">
+      <img src="../logo.svg" alt="너울 로고" width="48" height="48">
+      <span>매장 운영·정산 관리 도구 · 준비 중</span>
+    </div>
+    <span class="badge">매장 직원 대상</span>
+  </header>
+
+  <main>
+    <div id="landing">
+      <section class="hero">
+        <p class="eyebrow">✦ 바·클럽에서 일하는 분께</p>
+        <h1>일하는 중 <em>10초면 끝나는</em><br>기록, 다시 세지 않는<br>퇴근</h1>
+        <p class="lead">손님을 맞으면서 창고 정리, 설거지, 청소까지. 마감 뒤에는 술과 현금을 또 셉니다. 이 일을 줄여 줄 도구를 만들기 전에, 실제로 일하는 분의 이야기를 먼저 듣고 싶습니다.</p>
+        <button type="button" class="cta" data-cta="hero">1분 설문 참여하기 →</button>
+        <p class="hint">익명 · 이름 없이 제출 · 사장님께 개인 답변을 보여 드리지 않습니다</p>
+      </section>
+
+      <section aria-labelledby="pain-title">
+        <h2 id="pain-title">이런 적 있으셨나요</h2>
+        <ul class="cards">
+          <li><span aria-hidden="true">☰</span><div><h3>다음 주 근무가 늦게 정해질 때</h3><p>단체대화방에서 주고받다 보면 확정이 며칠씩 걸립니다.</p></div></li>
+          <li><span aria-hidden="true">◒</span><div><h3>마감 뒤 술과 현금을 다시 셀 때</h3><p>응대와 청소가 끝난 뒤에야 기록을 맞춥니다.</p></div></li>
+          <li><span aria-hidden="true">✎</span><div><h3>단골 취향을 외워야 할 때</h3><p>좋아하는 술, 맡겨 둔 병을 기억에만 의지합니다.</p></div></li>
+        </ul>
+      </section>
+
+      <section class="pilot" aria-labelledby="pilot-title">
+        <p class="eyebrow">준비 중인 기능</p>
+        <h2 id="pilot-title">직원은 무료, 따로 가입도 없습니다</h2>
+        <ul>
+          <li>매장 QR을 찍어 출근·퇴근 (내 위치는 모으지 않음)</li>
+          <li>다음 주 7일을 '가능 / 불가 / 모름'으로 눌러 1분 만에 제출</li>
+          <li>마감 때 현금은 권종별 장수만, 술은 바코드로 입력</li>
+          <li>손님 메모 양식 (좋아하는 술, 기념일)</li>
+        </ul>
+        <p class="note">직원 사진, 실적 순위, 손님 연락 강요 같은 기능은 만들지 않습니다. 아직 출시 전인 서비스입니다.</p>
+        <button type="button" class="cta" data-cta="bottom">설문하고 4주 시범 소식 받기 →</button>
+      </section>
+    </div>
+
+    <section id="survey" hidden aria-labelledby="survey-title">
+      <button type="button" class="link" id="back-home">← 소개로 돌아가기</button>
+      <h2 id="survey-title" tabindex="-1">매장 직원 근무·마감 설문</h2>
+      <p class="step-label" id="step-label" aria-live="polite"></p>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+      <form id="survey-form" novalidate>
+        <fieldset class="step" data-name="일하는 곳">
+          <legend class="sr-only">일하는 곳</legend>
+          <div class="q" data-required="job">
+            <p class="q-title">1. 주로 어떤 일을 하시나요?</p>
+            <div class="options">
+              <label><input type="radio" name="job" value="바텐더">바텐더</label>
+              <label><input type="radio" name="job" value="홀">홀·서빙</label>
+              <label><input type="radio" name="job" value="안내">입장·손님 안내</label>
+              <label><input type="radio" name="job" value="매니저">매니저</label>
+              <label><input type="radio" name="job" value="기타">기타</label>
+            </div>
+          </div>
+          <div class="q" data-required="employment">
+            <p class="q-title">2. 근무 형태는?</p>
+            <div class="options">
+              <label><input type="radio" name="employment" value="정규">정규(주 5일 안팎)</label>
+              <label><input type="radio" name="employment" value="시간제">시간제·아르바이트</label>
+            </div>
+          </div>
+          <div class="q" data-required="adult">
+            <label class="check"><input type="checkbox" name="adult" value="확인">만 19세 이상입니다. (필수)</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-name="지난주 근무" hidden>
+          <legend class="sr-only">지난주 근무</legend>
+          <div class="q" data-required="schedule_how">
+            <p class="q-title">3. 지난주, 다음 주 근무 희망은 어떻게 전달하셨나요?</p>
+            <div class="options column">
+              <label><input type="radio" name="schedule_how" value="단톡방">단체대화방</label>
+              <label><input type="radio" name="schedule_how" value="개인 메시지">사장님께 개인 메시지·전화</label>
+              <label><input type="radio" name="schedule_how" value="종이 근무표">종이 근무표</label>
+              <label><input type="radio" name="schedule_how" value="앱">근무 관리 앱</label>
+              <label><input type="radio" name="schedule_how" value="정해진 대로">따로 전달하지 않음(고정 근무)</label>
+            </div>
+          </div>
+          <div class="q" data-required="recount">
+            <p class="q-title">4. 지난 근무일, 마감 뒤 술·현금을 다시 세는 데 걸린 시간은?</p>
+            <div class="options">
+              <label><input type="radio" name="recount" value="안 함">안 함</label>
+              <label><input type="radio" name="recount" value="15분 미만">15분 미만</label>
+              <label><input type="radio" name="recount" value="15~30분">15~30분</label>
+              <label><input type="radio" name="recount" value="30분 이상">30분 이상</label>
+            </div>
+          </div>
+          <div class="q" data-required="phone">
+            <p class="q-title">5. 근무 중 휴대폰을 볼 수 있는 때는?</p>
+            <div class="options column">
+              <label><input type="radio" name="phone" value="언제나">언제든 잠깐씩 가능</label>
+              <label><input type="radio" name="phone" value="쉬는 시간">쉬는 시간에만</label>
+              <label><input type="radio" name="phone" value="마감 후">마감 뒤에만</label>
+              <label><input type="radio" name="phone" value="거의 불가">거의 못 본다</label>
+            </div>
+          </div>
+          <div class="q" data-required="memo">
+            <p class="q-title">6. 단골 취향(좋아하는 술, 맡긴 병)은 어떻게 기억하시나요?</p>
+            <div class="options">
+              <label><input type="radio" name="memo" value="외움">그냥 외운다</label>
+              <label><input type="radio" name="memo" value="휴대폰 메모">휴대폰 메모</label>
+              <label><input type="radio" name="memo" value="종이 장부">종이 장부</label>
+              <label><input type="radio" name="memo" value="안 함">기억하지 않는다</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-name="시범 참여" hidden>
+          <legend class="sr-only">시범 참여</legend>
+          <div class="q" data-required="ten_sec">
+            <p class="q-title">7. 근무 중 10초 입력(QR 출근, 현금 장수)이라면 매일 하시겠어요?</p>
+            <div class="options column">
+              <label><input type="radio" name="ten_sec" value="매일 가능">매일 할 수 있다</label>
+              <label><input type="radio" name="ten_sec" value="사장님이 요청하면">사장님이 요청하면 한다</label>
+              <label><input type="radio" name="ten_sec" value="귀찮을 것">귀찮아서 안 할 것 같다</label>
+            </div>
+          </div>
+          <div class="q" data-required="pilot">
+            <p class="q-title">8. 4주 동안 구글 설문지로 근무·마감 기록 시범에 참여해 보시겠어요?</p>
+            <div class="options column">
+              <label><input type="radio" name="pilot" value="참여" data-pilot>참여하고 싶어요</label>
+              <label><input type="radio" name="pilot" value="사장님 동의 시" data-pilot>사장님이 동의하면 참여할게요</label>
+              <label><input type="radio" name="pilot" value="안 함">참여하지 않을게요</label>
+            </div>
+          </div>
+          <div class="q">
+            <label class="comment" for="comment">일하면서 가장 번거로운 기록 한 가지 (선택)</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="300" placeholder="이름이나 전화번호는 적지 마세요."></textarea>
+          </div>
+          <div class="q contact">
+            <p class="q-title">(선택) 시범 안내를 받을 연락처</p>
+            <label for="nickname">호칭</label>
+            <input id="nickname" name="nickname" type="text" maxlength="30" autocomplete="nickname">
+            <label for="contact">전화번호 또는 이메일</label>
+            <input id="contact" name="contact" type="text" maxlength="80">
+            <label class="check"><input type="checkbox" name="consent" value="동의">아래 개인정보 안내를 읽었고, 연락처 수집·이용과 국외 저장에 동의합니다.</label>
+            <p class="note">연락처는 사장님께 전달하지 않습니다. 남기지 않아도 제출할 수 있습니다.</p>
+          </div>
+          <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+
+        <p class="error" id="form-error" role="alert"></p>
+        <div class="nav">
+          <button type="button" class="ghost" id="prev">이전</button>
+          <button type="button" class="cta" id="next">다음</button>
+          <button type="submit" class="cta" id="submit">익명으로 제출하기</button>
+        </div>
+      </form>
+
+      <div id="done" hidden>
+        <h3 id="done-title" tabindex="-1"></h3>
+        <p id="done-copy"></p>
+      </div>
+      <script type="application/json" id="done-text">{
+        "title": "고맙습니다",
+        "copy": "남겨 주신 이야기로 일하는 분의 기록을 줄이는 방법을 찾겠습니다.",
+        "pilot": "시범 참여 의사가 접수되었습니다. 아직 준비 중이며, 시범이 열리면 연락처를 남기신 분께만 안내드립니다."
+      }</script>
+    </section>
+
+    <details class="privacy">
+      <summary>개인정보 안내</summary>
+      <dl>
+        <dt>수집·이용 목적</dt><dd>매장 근무·마감 실태 조사, 시범 참여 안내</dd>
+        <dt>수집 항목</dt><dd>선택: 호칭, 전화번호 또는 이메일. 답변과 방문 기록(임의 식별값, 유입 경로(UTM), 클릭 시각)은 이름 없이 저장합니다. 개인 답변과 연락처는 매장 사장님께 공유하지 않으며, 결과 화면에는 합계만 나옵니다.</dd>
+        <dt>보유 기간</dt><dd><span data-op="keepUntil"></span>까지 보관 후 파기. 삭제를 요청하면 지체 없이 파기합니다.</dd>
+        <dt>국외 저장</dt><dd>Google LLC(미국 등)의 Google 스프레드시트에 저장합니다.</dd>
+        <dt>운영자·문의</dt><dd><span data-op="name"></span> · <a data-op="email" href="#"></a></dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer></footer>
+
+  <div class="sticky" id="sticky">
+    <button type="button" class="cta" data-cta="sticky">1분 설문 참여하기</button>
+  </div>
+
+  <script src="../config.js?v=1"></script>
+  <script src="../common.js?v=1"></script>
+</body>
+</html>

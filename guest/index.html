@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>너울 | 매장 이용 손님 익명 설문</title>
+  <meta name="description" content="이름과 연락처 없이 1분. 매장 멤버십과 당일 정보 안내를 준비하기 위한 손님 설문입니다.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c141c">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <link rel="stylesheet" href="../survey.css?v=1">
+</head>
+<body data-role="guest">
+  <header class="top">
+    <div class="brand">
+      <img src="../logo.svg" alt="너울 로고" width="48" height="48">
+      <span>매장 멤버십 · 준비 중</span>
+    </div>
+    <span class="badge">익명 · 1분</span>
+  </header>
+
+  <main>
+    <div id="landing">
+      <section class="hero">
+        <p class="eyebrow">✦ 이 매장에 오신 분께</p>
+        <h1>아무도 모르게,<br><em>단골 대접</em><br>받아 보실래요?</h1>
+        <p class="lead">가기 전에 자리와 오늘 메뉴를 확인하고, 맡겨 둔 술과 혜택은 별명 하나로. 실명·사진·연락처 없이 쓰는 매장 멤버십을 준비하고 있습니다. 먼저 손님의 이야기를 들려주세요.</p>
+        <button type="button" class="cta" data-cta="hero">1분 익명 설문 참여하기 →</button>
+        <p class="hint">이름·연락처를 받지 않습니다 · 만 19세 이상</p>
+      </section>
+
+      <section aria-labelledby="pain-title">
+        <h2 id="pain-title">이런 점이 아쉬웠다면</h2>
+        <ul class="cards">
+          <li><span aria-hidden="true">◐</span><div><h3>가 보기 전에는 모를 때</h3><p>자리가 있는지, 오늘 음악과 좋아하는 술이 있는지 모르고 갑니다.</p></div></li>
+          <li><span aria-hidden="true">✕</span><div><h3>가입 알림이 부담스러울 때</h3><p>매장 이름이 뜨는 알림, 연락처 입력이 망설여집니다.</p></div></li>
+          <li><span aria-hidden="true">⌂</span><div><h3>혜택과 귀갓길이 흩어질 때</h3><p>맡긴 술과 쿠폰은 잊고, 집에 갈 땐 앱을 여러 개 엽니다.</p></div></li>
+        </ul>
+      </section>
+
+      <section class="pilot" aria-labelledby="pilot-title">
+        <p class="eyebrow">준비 중인 멤버십</p>
+        <h2 id="pilot-title">손님은 무료, 흔적은 남기지 않습니다</h2>
+        <ul>
+          <li>오늘의 혼잡도(여유·보통·붐빔), 품절 메뉴, 음악 안내</li>
+          <li>별명으로 가입, 맡겨 둔 술·도장·쿠폰 확인</li>
+          <li>알림에 매장 이름 숨기기, 방문 기록은 나만 보기</li>
+          <li>탈퇴하면 바로 삭제</li>
+        </ul>
+        <button type="button" class="cta fakedoor" data-fakedoor="membership" aria-controls="fakedoor-note">이름 없이 쓰는 멤버십 먼저 써 보기</button>
+        <p class="fakedoor-note" id="fakedoor-note" hidden role="status">관심 가져 주셔서 고맙습니다. 멤버십은 아직 준비 중입니다. 아래 1분 설문으로 어떤 멤버십이면 좋을지 알려 주세요.</p>
+        <button type="button" class="cta" data-cta="bottom" style="margin-top:12px">1분 익명 설문 참여하기 →</button>
+      </section>
+    </div>
+
+    <section id="survey" hidden aria-labelledby="survey-title">
+      <button type="button" class="link" id="back-home">← 소개로 돌아가기</button>
+      <h2 id="survey-title" tabindex="-1">손님 익명 설문</h2>
+      <p class="step-label" id="step-label" aria-live="polite"></p>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+      <form id="survey-form" novalidate>
+        <fieldset class="step" data-name="지난 방문">
+          <legend class="sr-only">지난 방문</legend>
+          <div class="q" data-required="adult">
+            <label class="check"><input type="checkbox" name="adult" value="확인">만 19세 이상입니다. (필수)</label>
+          </div>
+          <div class="q" data-required="reason">
+            <p class="q-title">1. 가장 최근에 이 매장에 온 가장 큰 이유 하나는?</p>
+            <div class="options column">
+              <label><input type="radio" name="reason" value="대화">바텐더·일행과의 대화</label>
+              <label><input type="radio" name="reason" value="술">술·칵테일</label>
+              <label><input type="radio" name="reason" value="음악">음악·분위기</label>
+              <label><input type="radio" name="reason" value="새로운 사람">새로운 사람과 어울리기</label>
+              <label><input type="radio" name="reason" value="기타">기타</label>
+            </div>
+          </div>
+          <div class="q" data-required="before_info">
+            <p class="q-title">2. 오기 전에 가장 알고 싶었던 정보는?</p>
+            <div class="options column">
+              <label><input type="radio" name="before_info" value="혼잡도">자리 여유·혼잡도</label>
+              <label><input type="radio" name="before_info" value="메뉴·품절">오늘 메뉴·품절</label>
+              <label><input type="radio" name="before_info" value="음악·행사">음악·DJ·행사</label>
+              <label><input type="radio" name="before_info" value="가격">가격</label>
+              <label><input type="radio" name="before_info" value="없음">특별히 없음</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-name="멤버십과 알림" hidden>
+          <legend class="sr-only">멤버십과 알림</legend>
+          <div class="q" data-required="hesitate">
+            <p class="q-title">3. 매장 앱·멤버십 가입을 가장 망설이게 하는 것은?</p>
+            <div class="options column">
+              <label><input type="radio" name="hesitate" value="방문 노출">방문 사실이 남에게 알려질까 봐</label>
+              <label><input type="radio" name="hesitate" value="알림">알림이 귀찮아서</label>
+              <label><input type="radio" name="hesitate" value="연락처">연락처·실명을 줘야 해서</label>
+              <label><input type="radio" name="hesitate" value="앱 설치">앱을 새로 깔아야 해서</label>
+              <label><input type="radio" name="hesitate" value="없음">망설임 없음</label>
+            </div>
+          </div>
+          <div class="q" data-required="notify_name">
+            <p class="q-title">4. 알림에 매장 이름이 보여도 괜찮나요?</p>
+            <div class="options column">
+              <label><input type="radio" name="notify_name" value="괜찮음">괜찮아요</label>
+              <label><input type="radio" name="notify_name" value="숨겨야">이름을 숨겨야 받겠어요</label>
+              <label><input type="radio" name="notify_name" value="알림 싫음">알림 자체를 받지 않겠어요</label>
+            </div>
+          </div>
+          <div class="q" data-required="go_home">
+            <p class="q-title">5. 지난번에는 어떻게 귀가하셨나요?</p>
+            <div class="options">
+              <label><input type="radio" name="go_home" value="대중교통">대중교통</label>
+              <label><input type="radio" name="go_home" value="택시">택시</label>
+              <label><input type="radio" name="go_home" value="대리운전">대리운전</label>
+              <label><input type="radio" name="go_home" value="도보">도보</label>
+              <label><input type="radio" name="go_home" value="숙소">근처 숙소</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-name="다시 올 이유" hidden>
+          <legend class="sr-only">다시 올 이유</legend>
+          <div class="q" data-required="benefit">
+            <p class="q-title">6. 다시 오게 만드는 혜택 하나를 고른다면?</p>
+            <div class="options column">
+              <label><input type="radio" name="benefit" value="할인권">할인권</label>
+              <label><input type="radio" name="benefit" value="키핑 알림">맡겨 둔 술 알림</label>
+              <label><input type="radio" name="benefit" value="등급·도장">등급·도장 혜택</label>
+              <label><input type="radio" name="benefit" value="행사 공지">행사·음악 공지</label>
+              <label><input type="radio" name="benefit" value="없음">혜택은 상관없음</label>
+            </div>
+          </div>
+          <div class="q" data-required="join">
+            <p class="q-title">7. 별명으로 가입하는 무료 멤버십이 생기면?</p>
+            <div class="options column">
+              <label><input type="radio" name="join" value="바로 가입" data-pilot>바로 가입할게요</label>
+              <label><input type="radio" name="join" value="조건부" data-pilot>매장 이름이 안 보이면 가입할게요</label>
+              <label><input type="radio" name="join" value="안 함">가입하지 않을 것 같아요</label>
+            </div>
+          </div>
+          <div class="q">
+            <label class="comment" for="comment">하고 싶은 말 (선택)</label>
+            <textarea id="comment" name="comment" rows="3" maxlength="300" placeholder="이름이나 전화번호는 적지 마세요."></textarea>
+          </div>
+          <input class="trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+
+        <p class="error" id="form-error" role="alert"></p>
+        <div class="nav">
+          <button type="button" class="ghost" id="prev">이전</button>
+          <button type="button" class="cta" id="next">다음</button>
+          <button type="submit" class="cta" id="submit">익명으로 보내기</button>
+        </div>
+      </form>
+
+      <div id="done" hidden>
+        <h3 id="done-title" tabindex="-1"></h3>
+        <p id="done-copy"></p>
+      </div>
+      <script type="application/json" id="done-text">{
+        "title": "고맙습니다",
+        "copy": "남겨 주신 이야기로 더 편안한 매장을 준비하겠습니다.",
+        "pilot": "멤버십은 아직 준비 중입니다. 매장에서 QR 안내가 시작되면 별명으로 바로 가입하실 수 있습니다."
+      }</script>
+    </section>
+
+    <details class="privacy">
+      <summary>개인정보 안내</summary>
+      <dl>
+        <dt>수집하지 않는 것</dt><dd>이름, 연락처, 사진, 위치</dd>
+        <dt>저장하는 것</dt><dd>선택한 답변, 직접 쓴 글(선택), 제출 시각, 방문 기록(임의 식별값, 매장 구분 값, 유입 경로(UTM)).</dd>
+        <dt>이용 목적과 공개</dt><dd>매장 멤버십 설계를 위해 합계만 확인합니다. 개인 답변은 매장과 다른 손님에게 공개하지 않습니다.</dd>
+        <dt>저장 위치와 기간</dt><dd>Google LLC(국외)의 Google 스프레드시트에 저장하며 <span data-op="keepUntil"></span>까지 보관 후 파기합니다.</dd>
+        <dt>운영자·문의</dt><dd><span data-op="name"></span> · <a data-op="email" href="#"></a></dd>
+      </dl>
+    </details>
+  </main>
+
+  <footer></footer>
+
+  <div class="sticky" id="sticky">
+    <button type="button" class="cta" data-cta="sticky">1분 익명 설문 참여하기</button>
+  </div>
+
+  <script src="../config.js?v=1"></script>
+  <script src="../common.js?v=1"></script>
+</body>
+</html>
