@@ -52,3 +52,21 @@ select {
 .results main { max-width: 760px; }
 .comment { display: block; margin: 0 0 6px; color: var(--muted); font-size: 13px; }
 footer { padding-bottom: 110px; }
+
+/* 결과 화면 로딩 팝업 */
+.loader { width: min(340px, calc(100% - 32px)); padding: 28px 24px 24px; text-align: center; border: 1px solid #ffffff1f; border-radius: 18px; background: var(--low); color: var(--text); }
+.loader[open] { display: block; }
+.loader::backdrop { background: #000000b3; }
+.loader h2 { margin: 14px 0 4px; font-size: 18px; }
+.spinner { width: 48px; height: 48px; margin: 0 auto; border-radius: 50%; border: 4px solid var(--high); border-top-color: var(--primary); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-pct { display: block; font-size: 32px; color: var(--primary); font-variant-numeric: tabular-nums; }
+.loader-bar { height: 8px; margin: 8px 0 10px; overflow: hidden; border-radius: 8px; background: var(--high); }
+.loader-bar i { display: block; width: 0; height: 100%; border-radius: 8px; background: var(--primary); transition: width 0.2s linear; }
+.loader-step { margin: 0; color: var(--muted); font-size: 13px; }
+.loader-actions { display: grid; gap: 8px; margin-top: 16px; }
+.loader.failed .spinner { animation: none; border-color: var(--error); }
+.loader.failed h2 { color: var(--error); }
+.loader.failed .loader-pct, .loader.failed .loader-bar { display: none; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.loader:focus, .loader:focus-visible { outline: none; }

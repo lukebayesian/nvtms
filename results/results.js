@@ -146,27 +146,98 @@
     board.prepend(banner);
   }
 
+  // ---------- 로딩 팝업 ----------
+  // Apps Script 는 실제 진행률을 알려 주지 않는다. 그래서 단계(요청 → 수신 → 계산)로 구간을 나누고,
+  // 응답을 기다리는 동안에는 경과 시간에 따라 85%까지만 천천히 올린다. 받으면 90%, 화면을 그리면 100%.
+  const loader = document.querySelector('#loader');
+  const pctText = document.querySelector('#loader-pct');
+  const bar = document.querySelector('#loader-bar');
+  const fill = document.querySelector('#loader-fill');
+  const stepText = document.querySelector('#loader-step');
+  const title = document.querySelector('#loader-title');
+  const actions = document.querySelector('#loader-actions');
+  let shown = 0;
+  let ticker = null;
+
+  function setProgress(value, step) {
+    shown = Math.max(shown, Math.min(100, Math.round(value)));
+    pctText.textContent = `${shown}%`;
+    fill.style.width = `${shown}%`;
+    bar.setAttribute('aria-valuenow', String(shown));
+    if (step) stepText.textContent = step;
+  }
+
+  function openLoader() {
+    shown = 0;
+    loader.classList.remove('failed');
+    title.textContent = '로딩중...';
+    actions.hidden = true;
+    setProgress(0, '요청 보내는 중 (1/3)');
+    if (!loader.open) loader.showModal();
+  }
+
+  function waitProgress() {
+    const started = Date.now();
+    window.clearInterval(ticker);
+    ticker = window.setInterval(() => {
+      setProgress(10 + 75 * (1 - Math.exp(-(Date.now() - started) / 3000)));
+    }, 100);
+  }
+
+  function failLoader(message) {
+    window.clearInterval(ticker);
+    loader.classList.add('failed');
+    title.textContent = '불러오지 못했습니다';
+    stepText.textContent = message;
+    actions.hidden = false;
+    document.querySelector('#loader-retry').focus();
+  }
+
+  const pause = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+  let loading = false;
+
   async function load() {
     error.textContent = '';
     if (!endpoint) {
       error.textContent = '저장 주소(config.js 의 SURVEY3_ENDPOINT)가 비어 있어 미리보기 모드입니다. 예시 데이터로 화면을 확인할 수 있습니다.';
       return;
     }
-    board.textContent = '불러오는 중…';
+    if (loading) return;
+    loading = true;
+    openLoader();
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 20000);
     try {
+      setProgress(10, '시트에서 결과를 받는 중 (2/3)');
+      waitProgress();
       const response = await window.fetch(endpoint, { signal: controller.signal });
       const data = await response.json();
       if (!data.ok) throw new Error('rejected');
+      window.clearInterval(ticker);
+      setProgress(90, '전환율과 판정 계산 중 (3/3)');
+      await pause(150);
       render(data);
-    } catch {
-      board.textContent = '';
-      error.textContent = '결과를 불러오지 못했습니다. 잠시 후 다시 눌러 주세요.';
+      setProgress(100, '완료');
+      await pause(400);
+      loader.close();
+    } catch (err) {
+      failLoader(err && err.name === 'AbortError'
+        ? '응답이 20초 넘게 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'
+        : '결과를 받지 못했습니다. 잠시 후 다시 시도해 주세요. 계속되면 Apps Script 배포 상태를 확인해 주세요.');
     } finally {
       window.clearTimeout(timer);
+      window.clearInterval(ticker);
+      loading = false;
     }
   }
+
+  document.querySelector('#loader-retry').addEventListener('click', load);
+  document.querySelector('#loader-close').addEventListener('click', () => {
+    loader.close();
+    error.textContent = '결과를 불러오지 못했습니다. "결과 불러오기"를 눌러 다시 시도할 수 있습니다.';
+  });
+  // 불러오는 중에는 Esc 로 닫히지 않게 한다. 실패했을 때는 닫기 버튼으로 닫는다.
+  loader.addEventListener('cancel', (event) => event.preventDefault());
 
   document.querySelector('#reload').addEventListener('click', load);
   document.querySelector('#demo').addEventListener('click', demo);

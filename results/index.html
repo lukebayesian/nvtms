@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0c141c">
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=8">
-  <link rel="stylesheet" href="../survey.css?v=1">
+  <link rel="stylesheet" href="../survey.css?v=2">
 </head>
 <body class="results">
   <header class="top">
@@ -28,8 +28,20 @@
     </section>
     <div id="board" aria-live="polite"></div>
   </main>
+  <!-- 결과를 불러오는 동안 띄우는 팝업. 닫기는 실패했을 때만 보인다. -->
+  <dialog id="loader" class="loader" aria-labelledby="loader-title" closedby="none">
+    <div class="spinner" id="loader-spinner" aria-hidden="true"></div>
+    <h2 id="loader-title">로딩중...</h2>
+    <strong class="loader-pct" id="loader-pct" aria-hidden="true">0%</strong>
+    <div class="loader-bar" id="loader-bar" role="progressbar" aria-label="결과 불러오는 중" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loader-fill"></i></div>
+    <p class="loader-step" id="loader-step" aria-live="polite">요청 보내는 중</p>
+    <div class="loader-actions" id="loader-actions" hidden>
+      <button type="button" class="cta" id="loader-retry">다시 시도</button>
+      <button type="button" class="ghost" id="loader-close">닫기</button>
+    </div>
+  </dialog>
   <footer></footer>
   <script src="../config.js?v=3"></script>
-  <script src="results.js?v=1"></script>
+  <script src="results.js?v=2"></script>
 </body>
 </html>
