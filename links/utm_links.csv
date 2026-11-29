@@ -1,0 +1,45 @@
+﻿page,channel,priority,ab,source,medium,campaign,content,url
+사장님,네이버 검색광고,주력,A,naver_sa,cpc,owner_pilot_2612,a,https://lukebayesian.github.io/nvtms/owner/?utm_source=naver_sa&utm_medium=cpc&utm_campaign=owner_pilot_2612&utm_content=a&v=a
+사장님,네이버 검색광고,주력,B,naver_sa,cpc,owner_pilot_2612,b,https://lukebayesian.github.io/nvtms/owner/?utm_source=naver_sa&utm_medium=cpc&utm_campaign=owner_pilot_2612&utm_content=b&v=b
+사장님,인스타그램,보조,A,instagram,paid_social,owner_pilot_2612,a,https://lukebayesian.github.io/nvtms/owner/?utm_source=instagram&utm_medium=paid_social&utm_campaign=owner_pilot_2612&utm_content=a&v=a
+사장님,인스타그램,보조,B,instagram,paid_social,owner_pilot_2612,b,https://lukebayesian.github.io/nvtms/owner/?utm_source=instagram&utm_medium=paid_social&utm_campaign=owner_pilot_2612&utm_content=b&v=b
+사장님,네이버 카페,주력,A,naver_cafe,community,owner_pilot_2612,a,https://lukebayesian.github.io/nvtms/owner/?utm_source=naver_cafe&utm_medium=community&utm_campaign=owner_pilot_2612&utm_content=a&v=a
+사장님,네이버 카페,주력,B,naver_cafe,community,owner_pilot_2612,b,https://lukebayesian.github.io/nvtms/owner/?utm_source=naver_cafe&utm_medium=community&utm_campaign=owner_pilot_2612&utm_content=b&v=b
+사장님,밴드,보조,A,band,community,owner_pilot_2612,a,https://lukebayesian.github.io/nvtms/owner/?utm_source=band&utm_medium=community&utm_campaign=owner_pilot_2612&utm_content=a&v=a
+사장님,밴드,보조,B,band,community,owner_pilot_2612,b,https://lukebayesian.github.io/nvtms/owner/?utm_source=band&utm_medium=community&utm_campaign=owner_pilot_2612&utm_content=b&v=b
+사장님,유튜브,보조,A,youtube,video,owner_pilot_2612,a,https://lukebayesian.github.io/nvtms/owner/?utm_source=youtube&utm_medium=video&utm_campaign=owner_pilot_2612&utm_content=a&v=a
+사장님,유튜브,보조,B,youtube,video,owner_pilot_2612,b,https://lukebayesian.github.io/nvtms/owner/?utm_source=youtube&utm_medium=video&utm_campaign=owner_pilot_2612&utm_content=b&v=b
+사장님,직접 영업·전단 QR,주력,A,sales,offline_qr,owner_pilot_2612,a,https://lukebayesian.github.io/nvtms/owner/?utm_source=sales&utm_medium=offline_qr&utm_campaign=owner_pilot_2612&utm_content=a&v=a
+사장님,직접 영업·전단 QR,주력,B,sales,offline_qr,owner_pilot_2612,b,https://lukebayesian.github.io/nvtms/owner/?utm_source=sales&utm_medium=offline_qr&utm_campaign=owner_pilot_2612&utm_content=b&v=b
+사장님,지인 소개,주력,A,referral,messenger,owner_pilot_2612,a,https://lukebayesian.github.io/nvtms/owner/?utm_source=referral&utm_medium=messenger&utm_campaign=owner_pilot_2612&utm_content=a&v=a
+사장님,지인 소개,주력,B,referral,messenger,owner_pilot_2612,b,https://lukebayesian.github.io/nvtms/owner/?utm_source=referral&utm_medium=messenger&utm_campaign=owner_pilot_2612&utm_content=b&v=b
+직원,네이버 검색광고,비권장,A,naver_sa,cpc,worker_survey_2612,a,https://lukebayesian.github.io/nvtms/worker/?utm_source=naver_sa&utm_medium=cpc&utm_campaign=worker_survey_2612&utm_content=a
+직원,네이버 검색광고,비권장,B,naver_sa,cpc,worker_survey_2612,b,https://lukebayesian.github.io/nvtms/worker/?utm_source=naver_sa&utm_medium=cpc&utm_campaign=worker_survey_2612&utm_content=b
+직원,인스타그램,보조,A,instagram,paid_social,worker_survey_2612,a,https://lukebayesian.github.io/nvtms/worker/?utm_source=instagram&utm_medium=paid_social&utm_campaign=worker_survey_2612&utm_content=a
+직원,인스타그램,보조,B,instagram,paid_social,worker_survey_2612,b,https://lukebayesian.github.io/nvtms/worker/?utm_source=instagram&utm_medium=paid_social&utm_campaign=worker_survey_2612&utm_content=b
+직원,네이버 카페,보조,A,naver_cafe,community,worker_survey_2612,a,https://lukebayesian.github.io/nvtms/worker/?utm_source=naver_cafe&utm_medium=community&utm_campaign=worker_survey_2612&utm_content=a
+직원,네이버 카페,보조,B,naver_cafe,community,worker_survey_2612,b,https://lukebayesian.github.io/nvtms/worker/?utm_source=naver_cafe&utm_medium=community&utm_campaign=worker_survey_2612&utm_content=b
+직원,밴드,보조,A,band,community,worker_survey_2612,a,https://lukebayesian.github.io/nvtms/worker/?utm_source=band&utm_medium=community&utm_campaign=worker_survey_2612&utm_content=a
+직원,밴드,보조,B,band,community,worker_survey_2612,b,https://lukebayesian.github.io/nvtms/worker/?utm_source=band&utm_medium=community&utm_campaign=worker_survey_2612&utm_content=b
+직원,유튜브,보조,A,youtube,video,worker_survey_2612,a,https://lukebayesian.github.io/nvtms/worker/?utm_source=youtube&utm_medium=video&utm_campaign=worker_survey_2612&utm_content=a
+직원,유튜브,보조,B,youtube,video,worker_survey_2612,b,https://lukebayesian.github.io/nvtms/worker/?utm_source=youtube&utm_medium=video&utm_campaign=worker_survey_2612&utm_content=b
+직원,직접 영업·전단 QR,주력,A,sales,offline_qr,worker_survey_2612,a,https://lukebayesian.github.io/nvtms/worker/?utm_source=sales&utm_medium=offline_qr&utm_campaign=worker_survey_2612&utm_content=a
+직원,직접 영업·전단 QR,주력,B,sales,offline_qr,worker_survey_2612,b,https://lukebayesian.github.io/nvtms/worker/?utm_source=sales&utm_medium=offline_qr&utm_campaign=worker_survey_2612&utm_content=b
+직원,지인 소개,주력,A,referral,messenger,worker_survey_2612,a,https://lukebayesian.github.io/nvtms/worker/?utm_source=referral&utm_medium=messenger&utm_campaign=worker_survey_2612&utm_content=a
+직원,지인 소개,주력,B,referral,messenger,worker_survey_2612,b,https://lukebayesian.github.io/nvtms/worker/?utm_source=referral&utm_medium=messenger&utm_campaign=worker_survey_2612&utm_content=b
+고객,네이버 검색광고,비권장,A,naver_sa,cpc,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=naver_sa&utm_medium=cpc&utm_campaign=customer_survey_2612&utm_content=a
+고객,네이버 검색광고,비권장,B,naver_sa,cpc,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=naver_sa&utm_medium=cpc&utm_campaign=customer_survey_2612&utm_content=b
+고객,인스타그램,주력,A,instagram,paid_social,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=instagram&utm_medium=paid_social&utm_campaign=customer_survey_2612&utm_content=a
+고객,인스타그램,주력,B,instagram,paid_social,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=instagram&utm_medium=paid_social&utm_campaign=customer_survey_2612&utm_content=b
+고객,네이버 카페,보조,A,naver_cafe,community,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=naver_cafe&utm_medium=community&utm_campaign=customer_survey_2612&utm_content=a
+고객,네이버 카페,보조,B,naver_cafe,community,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=naver_cafe&utm_medium=community&utm_campaign=customer_survey_2612&utm_content=b
+고객,밴드,비권장,A,band,community,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=band&utm_medium=community&utm_campaign=customer_survey_2612&utm_content=a
+고객,밴드,비권장,B,band,community,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=band&utm_medium=community&utm_campaign=customer_survey_2612&utm_content=b
+고객,유튜브,보조,A,youtube,video,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=youtube&utm_medium=video&utm_campaign=customer_survey_2612&utm_content=a
+고객,유튜브,보조,B,youtube,video,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=youtube&utm_medium=video&utm_campaign=customer_survey_2612&utm_content=b
+고객,직접 영업·전단 QR,보조,A,sales,offline_qr,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=sales&utm_medium=offline_qr&utm_campaign=customer_survey_2612&utm_content=a&store=neoul
+고객,직접 영업·전단 QR,보조,B,sales,offline_qr,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=sales&utm_medium=offline_qr&utm_campaign=customer_survey_2612&utm_content=b&store=neoul
+고객,지인 소개,보조,A,referral,messenger,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=referral&utm_medium=messenger&utm_campaign=customer_survey_2612&utm_content=a
+고객,지인 소개,보조,B,referral,messenger,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=referral&utm_medium=messenger&utm_campaign=customer_survey_2612&utm_content=b
+고객,매장 테이블 QR,주력,A,qr,table,customer_survey_2612,a,https://lukebayesian.github.io/nvtms/customer/?utm_source=qr&utm_medium=table&utm_campaign=customer_survey_2612&utm_content=a&store=neoul
+고객,매장 테이블 QR,주력,B,qr,table,customer_survey_2612,b,https://lukebayesian.github.io/nvtms/customer/?utm_source=qr&utm_medium=table&utm_campaign=customer_survey_2612&utm_content=b&store=neoul

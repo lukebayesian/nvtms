@@ -31,6 +31,8 @@ neoul-landing 과는 별도 저장소이며, 응답도 새 스프레드시트에
 
 ## 배포용 링크 (UTM)
 
+채널별 전체 링크 표(사장님·직원·고객 × 7개 채널 × A/B)와 QR 이미지는 [links/](links/README.md)에 있습니다. 아래는 예시입니다.
+
 `utm_source` 는 채널, `utm_medium` 은 형태, `utm_campaign` 은 회차입니다. 영어 소문자로 씁니다.
 
 | 채널 | 예시 링크 |
