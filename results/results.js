@@ -4,8 +4,8 @@
   const C = window.SURVEY3_CRITERIA || { minVisitors: 50, success: 0.04, fail: 0.01 };
   const board = document.querySelector('#board');
   const error = document.querySelector('#error');
-  const NAMES = { owner: '사장님 페이지', staff: '직원 페이지', guest: '손님 페이지' };
-  const CONVERT = { owner: '유료 시범 신청', staff: '4주 시범 참여 의사', guest: '멤버십 가입 의사' };
+  const NAMES = { owner: '사장님 페이지', worker: '직원 페이지', customer: '손님 페이지' };
+  const CONVERT = { owner: '유료 시범 신청', worker: '4주 시범 참여 의사', customer: '멤버십 가입 의사' };
   const pct = (x) => `${(x * 100).toFixed(1)}%`;
 
   document.querySelector('#criteria').textContent =
@@ -59,7 +59,7 @@
   function render(data) {
     board.textContent = '';
     add(board, 'p', `갱신 ${data.updated || '-'}`, 'results-note');
-    ['owner', 'staff', 'guest'].forEach((role) => {
+    ['owner', 'worker', 'customer'].forEach((role) => {
       const f = data.roles[role];
       if (!f) return;
       const card = add(board, 'section', '', 'role-card');
@@ -79,7 +79,7 @@
         ['방문', f.views, '100%'],
         ['스크롤 75%', f.scroll75, pct(f.views ? f.scroll75 / f.views : 0)],
         ['설문 버튼 클릭', f.clicks, pct(f.views ? f.clicks / f.views : 0)],
-        ...(role === 'guest' ? [['멤버십 먼저 써 보기 클릭', f.fakedoor, pct(f.views ? f.fakedoor / f.views : 0)]] : []),
+        ...(role === 'customer' ? [['멤버십 먼저 써 보기 클릭', f.fakedoor, pct(f.views ? f.fakedoor / f.views : 0)]] : []),
         ['설문 시작', f.starts, pct(f.views ? f.starts / f.views : 0)],
         ['설문 제출 (전환)', f.responses, pct(f.rate)],
         [CONVERT[role], f.pilot, pct(f.pilotRate)],
@@ -139,7 +139,7 @@
       { variant: 'b', views: 31, responses: 1, pilot: 0, rate: 1 / 31, pilotRate: 0 },
     ];
     owner.counts = { mismatch: { '1~3회': 2, '4~8회': 1, '0회': 1 } };
-    render({ updated: '예시 데이터', roles: { owner, staff: make(52, 10, 3, 2, 1), guest: make(38, 12, 6, 3, 2, 7) } });
+    render({ updated: '예시 데이터', roles: { owner, worker: make(52, 10, 3, 2, 1), customer: make(38, 12, 6, 3, 2, 7) } });
     const banner = document.createElement('p');
     banner.className = 'test-banner';
     banner.textContent = '예시 데이터입니다. 실제 결과가 아닙니다.';

@@ -4,7 +4,7 @@
 // - 전환 측정: view → cta_* → scroll_75 → survey_start → step_2/3 → (pilot_apply) → 응답 제출
 // - 서버(apps-script/Code.gs)는 이 기록으로 페이지별 전환율과 성공·실패 판정을 계산한다.
 (function () {
-  const role = document.body.dataset.role; // owner | staff | guest
+  const role = document.body.dataset.role; // owner | worker | customer
   const endpoint = window.SURVEY3_ENDPOINT || '';
   const $ = (selector) => document.querySelector(selector);
   const params = new URLSearchParams(window.location.search);

@@ -1,5 +1,5 @@
 /**
- * 역할별 설문 랜딩 3종(사장님 owner · 직원 staff · 손님 guest) 백엔드.
+ * 역할별 설문 랜딩 3종(사장님 owner · 직원 worker · 손님 customer) 백엔드.
  * 새 Google 스프레드시트 → 확장 프로그램 → Apps Script 에 이 파일을 붙여 넣고
  * "배포 → 새 배포 → 웹 앱(실행: 나, 액세스: 모든 사용자)"으로 배포한 뒤 …/exec 주소를 config.js 에 넣는다.
  *
@@ -12,8 +12,8 @@
 
 // config.js 의 SURVEY3_CRITERIA 와 같은 값이어야 한다.
 var CRITERIA = { minVisitors: 50, success: 0.04, fail: 0.01 };
-var ROLES = ['owner', 'staff', 'guest'];
-var ROLE_NAMES = { owner: '사장님', staff: '직원', guest: '손님' };
+var ROLES = ['owner', 'worker', 'customer'];
+var ROLE_NAMES = { owner: '사장님', worker: '직원', customer: '손님' };
 var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'store', 'referrer', 'variant', 'test'];
 var PRIVATE_KEYS = ['nickname', 'contact', 'consent', 'website', 'comment'];
 
