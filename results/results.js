@@ -4,8 +4,9 @@
   const C = window.SURVEY3_CRITERIA || { minVisitors: 50, success: 0.04, fail: 0.01 };
   const board = document.querySelector('#board');
   const error = document.querySelector('#error');
-  const NAMES = { owner: '사장님 페이지', worker: '직원 페이지', customer: '손님 페이지' };
-  const CONVERT = { owner: '유료 시범 신청', worker: '4주 시범 참여 의사', customer: '멤버십 가입 의사' };
+  const NAMES = { owner: '사장님 페이지', worker: '직원 페이지', customer: '손님 페이지', intro: '제품 소개 페이지 (/intro, 3개 역할 통합)' };
+  const CONVERT = { owner: '유료 시범 신청', worker: '4주 시범 참여 의사', customer: '멤버십 가입 의사', intro: '시범 신청·가입 의사' };
+  const ROLE_KO = { owner: '사장님', worker: '직원', customer: '손님' };
   const pct = (x) => `${(x * 100).toFixed(1)}%`;
 
   document.querySelector('#criteria').textContent =
@@ -59,7 +60,7 @@
   function render(data) {
     board.textContent = '';
     add(board, 'p', `갱신 ${data.updated || '-'}`, 'results-note');
-    ['owner', 'worker', 'customer'].forEach((role) => {
+    ['owner', 'worker', 'customer', 'intro'].forEach((role) => {
       const f = data.roles[role];
       if (!f) return;
       const card = add(board, 'section', '', 'role-card');
@@ -85,6 +86,12 @@
         [CONVERT[role], f.pilot, pct(f.pilotRate)],
         ['아무것도 안 하고 나감', f.bounce, pct(f.views ? f.bounce / f.views : 0)],
       ]);
+
+      if (f.byRole) {
+        add(card, 'h3', '고른 역할별');
+        table(card, ['역할', '역할 선택', '설문 제출', '선택 대비 제출', '시범·가입 의사'],
+          f.byRole.map((r) => [ROLE_KO[r.role], r.picks, r.responses, pct(r.picks ? r.responses / r.picks : 0), r.pilot]));
+      }
 
       add(card, 'h3', '유입 경로(utm_source)별');
       table(card, ['경로', '방문', '제출', '전환율', CONVERT[role]],
@@ -139,7 +146,9 @@
       { variant: 'b', views: 31, responses: 1, pilot: 0, rate: 1 / 31, pilotRate: 0 },
     ];
     owner.counts = { mismatch: { '1~3회': 2, '4~8회': 1, '0회': 1 } };
-    render({ updated: '예시 데이터', roles: { owner, worker: make(52, 10, 3, 2, 1), customer: make(38, 12, 6, 3, 2, 7) } });
+    const intro = make(80, 20, 12, 5, 3);
+    intro.byRole = [{ role: 'owner', picks: 6, responses: 3, pilot: 2 }, { role: 'worker', picks: 4, responses: 1, pilot: 0 }, { role: 'customer', picks: 5, responses: 1, pilot: 1 }];
+    render({ updated: '예시 데이터', roles: { owner, worker: make(52, 10, 3, 2, 1), customer: make(38, 12, 6, 3, 2, 7), intro } });
     const banner = document.createElement('p');
     banner.className = 'test-banner';
     banner.textContent = '예시 데이터입니다. 실제 결과가 아닙니다.';

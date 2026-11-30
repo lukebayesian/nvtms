@@ -13,8 +13,10 @@
 // config.js 의 SURVEY3_CRITERIA 와 같은 값이어야 한다.
 var CRITERIA = { minVisitors: 50, success: 0.04, fail: 0.01 };
 var ROLES = ['owner', 'worker', 'customer'];
-var ROLE_NAMES = { owner: '사장님', worker: '직원', customer: '손님' };
-var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'store', 'referrer', 'variant', 'test'];
+var ROLE_NAMES = { owner: '사장님', worker: '직원', customer: '손님', intro: '소개 페이지' };
+// page: 응답이 들어온 화면. 비어 있으면 역할별 단독 페이지(/owner 등), 'intro' 면 제품 소개 페이지(/intro/).
+var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'store', 'referrer', 'variant', 'test', 'page'];
+var INTRO = 'intro'; // 소개 페이지의 방문·역할 선택 이벤트는 role=intro 로 기록한다.
 var PRIVATE_KEYS = ['nickname', 'contact', 'consent', 'website', 'comment'];
 
 function sheet_(name, header) {
@@ -26,6 +28,19 @@ function sheet_(name, header) {
     sh.setFrozenRows(1);
   }
   return sh;
+}
+
+// 시트 첫 행(제목)에 없는 열은 끝에 더하고, 값은 제목 이름에 맞춰 넣는다.
+// 열이 나중에 늘어나도 예전 행과 새 행이 어긋나지 않는다.
+function appendByName_(sh, obj) {
+  var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  Object.keys(obj).forEach(function (k) {
+    if (header.indexOf(k) < 0) {
+      header.push(k);
+      sh.getRange(1, header.length).setValue(k);
+    }
+  });
+  sh.appendRow(header.map(function (h) { return obj[h] === undefined ? '' : obj[h]; }));
 }
 
 function json_(obj) {
@@ -54,7 +69,8 @@ function doPost(e) {
     return json_({ ok: false, error: 'bad json' });
   }
   var role = clean_(body.role, 10);
-  if (ROLES.indexOf(role) < 0) return json_({ ok: false, error: 'bad role' });
+  var isEvent = body.type === 'event';
+  if (ROLES.indexOf(role) < 0 && !(isEvent && role === INTRO)) return json_({ ok: false, error: 'bad role' });
   var sid = clean_(body.sid, 40);
   if (!sid) return json_({ ok: false, error: 'no sid' });
 
@@ -64,15 +80,17 @@ function doPost(e) {
   cache.put(sid, String(hits), 21600);
   if (hits > 80) return json_({ ok: true, ignored: true });
 
-  var utm = UTM_KEYS.map(function (k) { return safe_(clean_(body[k], k === 'utm_term' ? 40 : 30)); });
+  var utm = {};
+  UTM_KEYS.forEach(function (k) { utm[k] = safe_(clean_(body[k], k === 'utm_term' ? 40 : 30)); });
+  var withUtm = function (obj) { Object.keys(utm).forEach(function (k) { obj[k] = utm[k]; }); return obj; };
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
     if (body.type === 'event') {
       var event = clean_(body.event, 30);
       if (!/^[a-z0-9_]+$/.test(event)) return json_({ ok: false, error: 'bad event' });
-      sheet_('events', ['time', 'role', 'sid', 'event'].concat(UTM_KEYS))
-        .appendRow([now_(), role, sid, event].concat(utm));
+      appendByName_(sheet_('events', ['time', 'role', 'sid', 'event'].concat(UTM_KEYS)),
+        withUtm({ time: now_(), role: role, sid: sid, event: event }));
       return json_({ ok: true });
     }
 
@@ -84,23 +102,16 @@ function doPost(e) {
 
       // 문항 열은 처음 들어온 순서대로 자동으로 늘린다.
       var sh = sheet_('responses', ['time', 'role', 'sid', 'eligible', 'pilot'].concat(UTM_KEYS));
-      var header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-      var keys = Object.keys(answers).filter(function (k) { return ['nickname', 'contact', 'consent', 'website'].indexOf(k) < 0; });
-      keys.forEach(function (k) {
-        if (header.indexOf(k) < 0) {
-          header.push(k);
-          sh.getRange(1, header.length).setValue(k);
-        }
+      var row = withUtm({ time: now_(), role: role, sid: sid, eligible: eligible, pilot: pilot });
+      Object.keys(answers).forEach(function (k) {
+        if (['nickname', 'contact', 'consent', 'website'].indexOf(k) >= 0 || !/^[a-z0-9_]{1,30}$/.test(k)) return;
+        row[k] = safe_(clean_(answers[k], 300));
       });
-      var row = header.map(function () { return ''; });
-      var base = [now_(), role, sid, eligible, pilot].concat(utm);
-      base.forEach(function (v, i) { row[i] = v; });
-      keys.forEach(function (k) { row[header.indexOf(k)] = safe_(clean_(answers[k], 300)); });
-      sh.appendRow(row);
+      appendByName_(sh, row);
 
       if (answers.consent === '동의' && (answers.contact || answers.nickname)) {
-        sheet_('contacts', ['time', 'role', 'sid', 'nickname', 'contact', 'pilot'])
-          .appendRow([now_(), role, sid, safe_(clean_(answers.nickname, 30)), safe_(clean_(answers.contact, 80)), pilot]);
+        appendByName_(sheet_('contacts', ['time', 'role', 'sid', 'nickname', 'contact', 'pilot', 'page']),
+          { time: now_(), role: role, sid: sid, nickname: safe_(clean_(answers.nickname, 30)), contact: safe_(clean_(answers.contact, 80)), pilot: pilot, page: utm.page });
       }
       return json_({ ok: true });
     }
@@ -181,9 +192,11 @@ function summary_() {
   var events = rows_('events').filter(function (e) { return e.test !== 'Y'; });
   var responses = rows_('responses').filter(function (r) { return r.test !== 'Y'; });
   var result = { ok: true, criteria: CRITERIA, updated: now_(), roles: {} };
+  var fromIntro = function (x) { return x.page === INTRO; };
   ROLES.forEach(function (role) {
-    var ev = events.filter(function (e) { return e.role === role; });
-    var rs = responses.filter(function (r) { return r.role === role; });
+    // 역할별 단독 페이지 성적만 본다. 소개 페이지에서 들어온 기록은 아래 intro 에서 따로 센다.
+    var ev = events.filter(function (e) { return e.role === role && !fromIntro(e); });
+    var rs = responses.filter(function (r) { return r.role === role && !fromIntro(r); });
     var item = funnel_(ev, rs);
 
     var evBySrc = groupBy_(ev, 'utm_source');
@@ -215,6 +228,26 @@ function summary_() {
     item.counts = counts;
     result.roles[role] = item;
   });
+
+  // 소개 페이지(/intro/): 방문 → 역할 선택 → 설문 제출. 전환율 = 제출 ÷ 소개 페이지 방문.
+  var iev = events.filter(fromIntro);
+  var irs = responses.filter(fromIntro);
+  var intro = funnel_(iev, irs);
+  intro.byRole = ROLES.map(function (role) {
+    var picked = {};
+    iev.forEach(function (e) { if (e.event === 'pick_' + role) picked[e.sid] = true; });
+    var done = {};
+    var pilot = {};
+    irs.forEach(function (r) { if (r.role === role) { done[r.sid] = true; if (r.pilot === 'Y') pilot[r.sid] = true; } });
+    return { role: role, picks: Object.keys(picked).length, responses: Object.keys(done).length, pilot: Object.keys(pilot).length };
+  });
+  var ievBySrc = groupBy_(iev, 'utm_source');
+  var irsBySrc = groupBy_(irs, 'utm_source');
+  intro.channels = Object.keys(ievBySrc).map(function (src) {
+    var f = funnel_(ievBySrc[src], irsBySrc[src] || []);
+    return { source: src, views: f.views, responses: f.responses, pilot: f.pilot, rate: f.rate };
+  }).sort(function (a, b) { return b.views - a.views; });
+  result.roles.intro = intro;
   return result;
 }
 
@@ -230,7 +263,7 @@ function refreshSummary() {
   sh.clear();
   var pct = function (x) { return (x * 100).toFixed(1) + '%'; };
   var rows = [['페이지', '방문', '버튼 클릭', '설문 시작', '제출', '시범 신청', '전환율', '95% 신뢰구간', '바로 이탈', '판정']];
-  ROLES.forEach(function (role) {
+  ROLES.concat([INTRO]).forEach(function (role) {
     var f = s.roles[role];
     rows.push([ROLE_NAMES[role], f.views, f.clicks, f.starts, f.responses, f.pilot, pct(f.rate),
       pct(f.ci[0]) + ' ~ ' + pct(f.ci[1]), f.views ? pct(f.bounce / f.views) : '0.0%', f.verdict.label]);
