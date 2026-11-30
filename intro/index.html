@@ -11,7 +11,7 @@
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=8">
   <link rel="stylesheet" href="../survey.css?v=2">
-  <link rel="stylesheet" href="intro.css?v=2">
+  <link rel="stylesheet" href="intro.css?v=3">
 </head>
 <body data-role="intro" class="intro-page">
   <header class="nav-top">
@@ -126,44 +126,12 @@
     <section id="survey" class="wrap section survey-section" aria-labelledby="survey-heading">
       <p class="eyebrow">설문</p>
       <h2 id="survey-heading" tabindex="-1">어느 쪽이신가요?</h2>
-      <p class="lead">입장을 고르면 바로 아래에 설문이 열립니다. 1~2분이면 됩니다.</p>
+      <p class="lead">입장을 고르면 설문 창이 열립니다. 1~2분이면 됩니다.</p>
       <div class="pick" role="group" aria-label="역할 고르기">
         <button type="button" class="pick-card" data-pick="owner"><b>사장님·운영자</b><span>마감 정산·단골 관리 · 12문항 · 2분</span></button>
         <button type="button" class="pick-card" data-pick="worker"><b>매장 직원</b><span>근무·마감 기록 · 8문항 · 1분 · 익명</span></button>
         <button type="button" class="pick-card" data-pick="customer"><b>매장 손님</b><span>멤버십 · 7문항 · 1분 · 완전 익명</span></button>
       </div>
-
-      <div id="survey-box" class="survey-box" hidden>
-        <div class="survey-head">
-          <h3 id="survey-title" tabindex="-1"></h3>
-          <button type="button" class="link" id="change-role">입장 바꾸기</button>
-        </div>
-        <p class="step-label" id="step-label" aria-live="polite"></p>
-        <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
-        <form id="survey-form" novalidate></form>
-        <p class="error" id="form-error" role="alert"></p>
-        <div class="nav">
-          <button type="button" class="ghost" id="prev">이전</button>
-          <button type="button" class="cta" id="next">다음</button>
-          <button type="submit" class="cta" id="submit" form="survey-form">설문 제출하기</button>
-        </div>
-      </div>
-
-      <div id="done" class="done-box" hidden>
-        <h3 id="done-title" tabindex="-1"></h3>
-        <p id="done-copy"></p>
-      </div>
-
-      <details class="privacy">
-        <summary>개인정보 안내</summary>
-        <dl>
-          <dt>수집·이용 목적</dt><dd>매장 운영 실태 조사, 인터뷰·유료 시범 안내(사장님·직원이 연락처를 남긴 경우)</dd>
-          <dt>수집 항목</dt><dd>선택: 호칭, 전화번호 또는 이메일(사장님·직원 설문만, 동의 시). 손님 설문은 연락처를 받지 않습니다. 답변과 방문 기록(임의 식별값, 유입 경로(UTM), 클릭 시각)은 이름 없이 저장합니다. 결과 화면에는 합계만 나오며, 직원 개인 답변과 연락처는 매장 사장님께 공유하지 않습니다.</dd>
-          <dt>보유 기간</dt><dd><span data-op="keepUntil"></span>까지 보관 후 파기. 삭제를 요청하면 지체 없이 파기합니다.</dd>
-          <dt>국외 저장</dt><dd>Google LLC(미국 등)의 Google 스프레드시트에 인터넷으로 전송·저장합니다. 원하지 않으면 연락처를 입력하지 마세요.</dd>
-          <dt>운영자·문의</dt><dd><span data-op="name"></span> · <a data-op="email" href="#"></a></dd>
-        </dl>
-      </details>
     </section>
   </main>
 
@@ -175,6 +143,60 @@
     <a class="float-btn float-survey" id="float-survey" href="#survey" data-cta="float_survey"><span aria-hidden="true">✎</span> 설문 참여하기</a>
     <a class="float-btn float-top" id="float-top" href="#top" aria-label="위로 가기"><span aria-hidden="true">↑</span><span class="float-label" aria-hidden="true">위로 가기</span></a>
   </div>
+
+  <!-- 설문 창. 모든 "설문 참여" 버튼이 이 창을 연다. 바깥을 누르거나 Esc 를 눌러도 닫히지 않고, "닫기" 버튼으로만 닫는다. -->
+  <dialog id="survey-modal" class="survey-modal" aria-labelledby="survey-title" closedby="none">
+    <div class="dialog-head">
+      <h2 id="survey-title" tabindex="-1">설문 참여</h2>
+      <button type="button" class="modal-close" id="modal-close"><span aria-hidden="true">✕</span> 닫기</button>
+    </div>
+    <div class="dialog-body" id="modal-body">
+      <div id="modal-pick">
+        <p class="lead">어느 쪽이신가요? 입장을 고르면 바로 시작합니다.</p>
+          <div class="pick" role="group" aria-label="역할 고르기">
+          <button type="button" class="pick-card" data-pick="owner"><b>사장님·운영자</b><span>마감 정산·단골 관리 · 12문항 · 2분</span></button>
+          <button type="button" class="pick-card" data-pick="worker"><b>매장 직원</b><span>근무·마감 기록 · 8문항 · 1분 · 익명</span></button>
+          <button type="button" class="pick-card" data-pick="customer"><b>매장 손님</b><span>멤버십 · 7문항 · 1분 · 완전 익명</span></button>
+        </div>
+      </div>
+        <div id="survey-box" class="survey-box" hidden>
+          <div class="survey-head">
+            <button type="button" class="link" id="change-role">← 입장 바꾸기</button>
+          </div>
+          <p class="step-label" id="step-label" aria-live="polite"></p>
+          <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+          <form id="survey-form" novalidate></form>
+          <p class="error" id="form-error" role="alert"></p>
+          <div class="nav">
+            <button type="button" class="ghost" id="prev">이전</button>
+            <button type="button" class="cta" id="next">다음</button>
+            <button type="submit" class="cta" id="submit" form="survey-form">설문 제출하기</button>
+          </div>
+        </div>
+
+        <div id="done" class="done-box" hidden>
+          <h3 id="done-title" tabindex="-1"></h3>
+          <p id="done-copy"></p>
+        </div>
+        <details class="privacy">
+          <summary>개인정보 안내</summary>
+          <dl>
+            <dt>수집·이용 목적</dt><dd>매장 운영 실태 조사, 인터뷰·유료 시범 안내(사장님·직원이 연락처를 남긴 경우)</dd>
+            <dt>수집 항목</dt><dd>선택: 호칭, 전화번호 또는 이메일(사장님·직원 설문만, 동의 시). 손님 설문은 연락처를 받지 않습니다. 답변과 방문 기록(임의 식별값, 유입 경로(UTM), 클릭 시각)은 이름 없이 저장합니다. 결과 화면에는 합계만 나오며, 직원 개인 답변과 연락처는 매장 사장님께 공유하지 않습니다.</dd>
+            <dt>보유 기간</dt><dd><span data-op="keepUntil"></span>까지 보관 후 파기. 삭제를 요청하면 지체 없이 파기합니다.</dd>
+            <dt>국외 저장</dt><dd>Google LLC(미국 등)의 Google 스프레드시트에 인터넷으로 전송·저장합니다. 원하지 않으면 연락처를 입력하지 마세요.</dd>
+            <dt>운영자·문의</dt><dd><span data-op="name"></span> · <a data-op="email" href="#"></a></dd>
+          </dl>
+        </details>
+    </div>
+    <div class="close-confirm" id="close-confirm" role="group" aria-labelledby="close-confirm-title" hidden>
+      <p id="close-confirm-title"><b>설문을 잠시 닫을까요?</b><br>지금까지 고른 답은 그대로 남아 있어, 다시 열면 이어서 하실 수 있어요.</p>
+      <div class="close-confirm-actions">
+        <button type="button" class="cta" id="keep-going">계속 답하기</button>
+        <button type="button" class="ghost" id="confirm-close">닫기</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- 역할별 설문 문항. /owner /worker /customer 페이지와 같은 문항·저장 값을 쓴다. -->
   <template id="tpl-owner"><fieldset class="step" data-name="매장 정보">
@@ -519,6 +541,6 @@
 }</script>
 
   <script src="../config.js?v=3"></script>
-  <script src="intro.js?v=2"></script>
+  <script src="intro.js?v=3"></script>
 </body>
 </html>

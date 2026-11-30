@@ -97,6 +97,75 @@
   let current = 0;
   let sending = false;
   let started = false;
+  let finished = false;
+
+  // ---------- 설문 창(팝업) ----------
+  // 바깥(어두운 배경)을 누르거나 Esc 를 눌러도 닫히지 않는다. 오른쪽 위 "닫기"로만 닫는다.
+  // 답하는 중에 닫으면 한 번 묻고, 고른 답은 지우지 않아 다시 열면 이어서 할 수 있다.
+  const modal = $('#survey-modal');
+  const modalBody = $('#modal-body');
+  const confirmBox = $('#close-confirm');
+  const toTop = () => { modalBody.scrollTop = 0; };
+
+  function showPickStage() {
+    role = '';
+    started = false;
+    $('#modal-pick').hidden = false;
+    box.hidden = true;
+    $('#done').hidden = true;
+    $('#survey-title').textContent = '설문 참여';
+    document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  }
+
+  function openModal() {
+    confirmBox.hidden = true;
+    if (!modal.open) {
+      document.documentElement.classList.add('modal-open');
+      modal.showModal();
+    }
+    toTop();
+    $('#survey-title').focus({ preventScroll: true });
+  }
+
+  function closeModal() {
+    confirmBox.hidden = true;
+    modal.close();
+  }
+  modal.addEventListener('close', () => document.documentElement.classList.remove('modal-open'));
+  // Esc 로 닫히지 않게 막는다(브라우저의 기본 닫기 동작 차단).
+  modal.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') event.preventDefault();
+    if (event.key !== 'Tab') return;
+    // Tab 키 초점이 창 밖(주소창 등)으로 나가지 않고 창 안에서 돈다.
+    const items = Array.from(modal.querySelectorAll('button, [href], input, select, textarea, summary, [tabindex]:not([tabindex="-1"])'))
+      .filter((el) => !el.disabled && (el.checkVisibility ? el.checkVisibility() : el.getClientRects().length > 0));
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement) || document.activeElement === $('#survey-title'))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  modal.addEventListener('cancel', (event) => event.preventDefault());
+
+  $('#modal-close').addEventListener('click', () => {
+    // 답을 하나라도 고른 뒤 제출 전이면 한 번 묻는다.
+    if (started && !finished) {
+      confirmBox.hidden = false;
+      $('#keep-going').focus();
+    } else {
+      closeModal();
+    }
+  });
+  $('#keep-going').addEventListener('click', () => {
+    confirmBox.hidden = true;
+    $('#modal-close').focus();
+  });
+  $('#confirm-close').addEventListener('click', closeModal);
 
   function showStep(index) {
     current = index;
@@ -111,28 +180,34 @@
   }
 
   function pick(next) {
+    // 같은 입장의 설문을 하던 중이면 처음부터 다시 만들지 않고 이어서 연다.
+    if (next === role && !finished && !box.hidden) {
+      openModal();
+      return;
+    }
     role = next;
+    finished = false;
     started = false;
     form.replaceChildren(document.getElementById(`tpl-${next}`).content.cloneNode(true));
     steps = Array.from(form.querySelectorAll('.step'));
     $('#survey-title').textContent = NAMES[next];
     $('#submit').textContent = doneText[next].submit;
     document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === next)));
+    $('#modal-pick').hidden = true;
     box.hidden = false;
     $('#done').hidden = true;
     showStep(0);
     track(`pick_${next}`, true, true);
-    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    $('#survey-title').focus({ preventScroll: true });
+    openModal();
   }
 
   document.querySelectorAll('[data-pick]').forEach((button) => {
     button.addEventListener('click', () => pick(button.dataset.pick));
   });
   $('#change-role').addEventListener('click', () => {
-    box.hidden = true;
-    document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    $('#survey-heading').focus();
+    showPickStage();
+    toTop();
+    $('#survey-title').focus({ preventScroll: true });
   });
 
   function validate(step) {
@@ -178,16 +253,17 @@
   $('#next').addEventListener('click', () => {
     if (!validate(steps[current])) return;
     showStep(current + 1);
-    box.scrollIntoView({ block: 'start' });
+    toTop();
   });
   $('#prev').addEventListener('click', () => showStep(current - 1));
 
   function finish(title, copy) {
+    finished = true;
     box.hidden = true;
     $('#done').hidden = false;
     $('#done-title').textContent = title;
     $('#done-copy').textContent = copy;
-    $('#done').scrollIntoView({ block: 'center' });
+    toTop();
     $('#done-title').focus({ preventScroll: true });
   }
 
@@ -232,9 +308,14 @@
     }
   });
 
-  // 설문으로 가는 버튼·링크 클릭 기록
+  // 설문으로 가는 버튼·링크: 클릭을 기록하고(cta_nav, cta_hero, cta_float_survey) 설문 창을 연다.
+  // 페이지를 맨 아래로 내리지 않는다. 설문을 하던 중이면 그 자리에서 이어서 열린다.
   document.querySelectorAll('[data-cta]').forEach((el) => {
-    el.addEventListener('click', () => track(`cta_${el.dataset.cta}`, false, true));
+    el.addEventListener('click', (event) => {
+      event.preventDefault();
+      track(`cta_${el.dataset.cta}`, false, true);
+      openModal();
+    });
   });
 
   // 개인정보 안내의 운영자 정보
@@ -276,7 +357,6 @@
     target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
     focusEl.focus({ preventScroll: true });
   }
-  floatSurvey.addEventListener('click', (event) => jump(event, $('#survey'), $('#survey-heading')));
   // "위로 가기"는 기록하지 않는다(luke 요청).
   floatTop.addEventListener('click', (event) => jump(event, document.body, $('#top')));
   updateFloat();

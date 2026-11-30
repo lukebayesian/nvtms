@@ -126,3 +126,40 @@ a.ghost { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .float-btn { transition: none; } }
 .float-top.compact { width: 44px; padding: 0; justify-content: center; opacity: 0.85; }
 .float-top.compact .float-label { display: none; }
+
+/* 설문 창(팝업). 폰에서는 화면 전체, 넓은 화면에서는 가운데 창. 창 안만 스크롤되고 뒤 화면은 고정된다. */
+html.modal-open, html.modal-open body { overflow: hidden; }
+.survey-modal {
+  width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; border: 0; border-radius: 0;
+  background: var(--high);
+}
+.survey-modal::backdrop { background: #000000c7; }
+.survey-modal .dialog-head { min-height: 60px; padding: 8px 12px 8px 20px; padding-top: max(8px, env(safe-area-inset-top)); background: var(--low); }
+.survey-modal .dialog-head h2 { font-size: 17px; }
+.survey-modal .dialog-head h2:focus { outline: none; }
+.survey-modal .dialog-body { padding: 20px 20px calc(32px + env(safe-area-inset-bottom)); font-size: 16px; }
+.modal-close {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border: 1px solid #ffffff2e; border-radius: 22px; background: var(--raised); color: var(--text); font-weight: 600; font-size: 14px;
+}
+.modal-close:hover { border-color: var(--primary-deep); }
+.modal-close:focus-visible, .survey-modal .pick-card:focus-visible { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.survey-modal #modal-pick .lead { margin-top: 0; }
+.survey-modal .survey-box, .survey-modal .done-box { margin-top: 0; max-width: none; }
+.survey-modal .survey-head { margin-bottom: 4px; }
+.survey-modal .privacy { max-width: none; margin-top: 28px; }
+.close-confirm {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  background: var(--low); border-top: 1px solid var(--primary-deep); box-shadow: 0 -12px 30px #00000099;
+}
+.close-confirm p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+.close-confirm b { color: var(--text); font-size: 16px; }
+.close-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.close-confirm-actions button { min-height: 50px; }
+@media (min-width: 720px) {
+  .survey-modal { width: min(680px, calc(100% - 48px)); height: fit-content; max-height: min(88vh, 900px); margin: auto; border: 1px solid #ffffff1f; border-radius: 20px; }
+  .survey-modal .dialog-head { padding-top: 8px; }
+  .survey-modal .dialog-body { padding: 24px 28px 32px; }
+  .survey-modal .pick { grid-template-columns: 1fr; }
+  .close-confirm { border-radius: 0 0 20px 20px; }
+}
