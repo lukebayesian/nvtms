@@ -11,7 +11,7 @@
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../styles.css?v=8">
   <link rel="stylesheet" href="../survey.css?v=2">
-  <link rel="stylesheet" href="intro.css?v=1">
+  <link rel="stylesheet" href="intro.css?v=2">
 </head>
 <body data-role="intro" class="intro-page">
   <header class="nav-top">
@@ -24,7 +24,7 @@
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <section class="hero wrap">
       <div class="hero-copy">
         <p class="eyebrow">✦ 바·클럽 매장을 위한 운영 도구 · 출시 준비 중</p>
@@ -170,8 +170,10 @@
   <!-- 글자 없이, 휴대폰 하단 고정 버튼에 마지막 내용이 가리지 않도록 여백만 둔다. -->
   <footer class="wrap site-foot"></footer>
 
-  <div class="sticky" id="sticky">
-    <a class="cta" href="#survey" data-cta="sticky">1~2분 설문 참여하기</a>
+  <!-- 오른쪽 아래 떠 있는 버튼 두 개. "설문 참여하기"만 cta_float_survey 이벤트로 기록한다. -->
+  <div class="float-actions" id="float-actions">
+    <a class="float-btn float-survey" id="float-survey" href="#survey" data-cta="float_survey"><span aria-hidden="true">✎</span> 설문 참여하기</a>
+    <a class="float-btn float-top" id="float-top" href="#top" aria-label="위로 가기"><span aria-hidden="true">↑</span><span class="float-label" aria-hidden="true">위로 가기</span></a>
   </div>
 
   <!-- 역할별 설문 문항. /owner /worker /customer 페이지와 같은 문항·저장 값을 쓴다. -->
@@ -517,6 +519,6 @@
 }</script>
 
   <script src="../config.js?v=3"></script>
-  <script src="intro.js?v=1"></script>
+  <script src="intro.js?v=2"></script>
 </body>
 </html>

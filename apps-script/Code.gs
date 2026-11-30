@@ -247,6 +247,20 @@ function summary_() {
     var f = funnel_(ievBySrc[src], irsBySrc[src] || []);
     return { source: src, views: f.views, responses: f.responses, pilot: f.pilot, rate: f.rate };
   }).sort(function (a, b) { return b.views - a.views; });
+  // 버튼별 효과: 버튼을 누른 방문 세션 수와, 그중 설문을 제출한 세션 수.
+  // cta_* (설문으로 가는 버튼들: 떠 있는 버튼 cta_float_survey, 첫 화면 cta_hero, 위쪽 메뉴 cta_nav)를 센다.
+  var submitted = {};
+  irs.forEach(function (r) { submitted[r.sid] = true; });
+  var clickedBy = {};
+  iev.forEach(function (e) {
+    if (!/^cta_/.test(e.event)) return;
+    (clickedBy[e.event] = clickedBy[e.event] || {})[e.sid] = true;
+  });
+  intro.buttons = Object.keys(clickedBy).map(function (name) {
+    var sids = Object.keys(clickedBy[name]);
+    var done = sids.filter(function (sid) { return submitted[sid]; }).length;
+    return { event: name, clicks: sids.length, submitted: done, rate: sids.length ? done / sids.length : 0 };
+  }).sort(function (a, b) { return b.clicks - a.clicks; });
   result.roles.intro = intro;
   return result;
 }

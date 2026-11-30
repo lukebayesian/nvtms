@@ -93,6 +93,14 @@
           f.byRole.map((r) => [ROLE_KO[r.role], r.picks, r.responses, pct(r.picks ? r.responses / r.picks : 0), r.pilot]));
       }
 
+      if (f.buttons) {
+        const BTN = { cta_float_survey: '떠 있는 "설문 참여하기"', cta_hero: '첫 화면 "설문 참여하기"', cta_nav: '위쪽 메뉴 "설문 참여"' };
+        add(card, 'h3', '버튼별 클릭과 제출');
+        add(card, 'p', '버튼을 누른 방문 중 설문까지 제출한 비율입니다. 표본이 작을 때는 방향만 봅니다.', 'results-note');
+        table(card, ['버튼', '누른 방문', '그중 제출', '제출률'],
+          f.buttons.length ? f.buttons.map((b) => [BTN[b.event] || b.event, b.clicks, b.submitted, pct(b.rate)]) : [['아직 기록 없음', 0, 0, '0.0%']]);
+      }
+
       add(card, 'h3', '유입 경로(utm_source)별');
       table(card, ['경로', '방문', '제출', '전환율', CONVERT[role]],
         (f.channels || []).map((c) => [c.source, c.views, c.responses, pct(c.rate), c.pilot]));
@@ -147,6 +155,7 @@
     ];
     owner.counts = { mismatch: { '1~3회': 2, '4~8회': 1, '0회': 1 } };
     const intro = make(80, 20, 12, 5, 3);
+    intro.buttons = [{ event: 'cta_float_survey', clicks: 9, submitted: 3, rate: 1 / 3 }, { event: 'cta_hero', clicks: 7, submitted: 2, rate: 2 / 7 }];
     intro.byRole = [{ role: 'owner', picks: 6, responses: 3, pilot: 2 }, { role: 'worker', picks: 4, responses: 1, pilot: 0 }, { role: 'customer', picks: 5, responses: 1, pilot: 1 }];
     render({ updated: '예시 데이터', roles: { owner, worker: make(52, 10, 3, 2, 1), customer: make(38, 12, 6, 3, 2, 7), intro } });
     const banner = document.createElement('p');

@@ -84,9 +84,7 @@ a.ghost { color: var(--text); }
 .done-box h3:focus { outline: none; }
 .survey-section .privacy { max-width: 640px; }
 
-.site-foot { padding-top: 40px; padding-bottom: 110px; color: var(--muted); font-size: 12px; }
-.site-foot p { margin: 4px 0; }
-.sticky a.cta { max-width: 520px; margin: 0 auto; }
+.site-foot { padding-top: 40px; padding-bottom: 150px; }
 
 /* 태블릿 이상 */
 @media (min-width: 720px) {
@@ -105,6 +103,26 @@ a.ghost { color: var(--text); }
   .nav-cta { margin-left: 12px; }
   .intro-page .hero { grid-template-columns: 1.15fr 0.85fr; align-items: center; padding-top: 72px; }
   .section { margin-top: 96px; }
-  .sticky { display: none; }
-  .site-foot { padding-bottom: 40px; }
+  .site-foot { padding-bottom: 120px; }
 }
+
+/* 오른쪽 아래 떠 있는 버튼 두 개 */
+.intro-page main:focus { outline: none; }
+.float-actions {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+.float-btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px; border-radius: 26px;
+  font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap;
+  box-shadow: 0 8px 22px #00000080; transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+.float-survey { background: var(--primary-deep); color: var(--on-primary); }
+.float-survey:hover { background: var(--primary); }
+.float-top { background: var(--high); color: var(--text); border: 1px solid #ffffff2e; font-size: 14px; min-height: 44px; }
+.float-top:hover { border-color: var(--primary-deep); }
+.float-btn:focus-visible { outline: 3px solid var(--secondary); outline-offset: 3px; }
+.float-btn.is-hidden { opacity: 0; visibility: hidden; transform: translateY(8px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .float-btn { transition: none; } }
+.float-top.compact { width: 44px; padding: 0; justify-content: center; opacity: 0.85; }
+.float-top.compact .float-label { display: none; }

@@ -248,19 +248,38 @@
     }
   });
 
-  // 첫 화면 버튼이 사라지고, 설문 영역이 아직 안 보일 때만 하단 고정 버튼을 띄운다.
-  const sticky = $('#sticky');
-  let heroGone = false;
+  // ---------- 오른쪽 아래 떠 있는 버튼 ----------
+  // "설문 참여하기"는 항상 보인다. 단, 폰처럼 좁은 화면에서 설문 영역이 화면에 들어오면
+  // 입력 칸을 가리지 않도록 잠시 숨긴다. "위로 가기"는 맨 위에서는 숨긴다(이미 맨 위라서).
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = window.matchMedia('(max-width: 719px)');
+  const floatSurvey = $('#float-survey');
+  const floatTop = $('#float-top');
   let surveyVisible = false;
-  const update = () => sticky.classList.toggle('show', heroGone && !surveyVisible);
-  new IntersectionObserver(([entry]) => {
-    heroGone = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-    update();
-  }).observe(document.querySelector('[data-cta="hero"]'));
+
+  function updateFloat() {
+    floatSurvey.classList.toggle('is-hidden', surveyVisible && narrow.matches);
+    // 좁은 화면에서 설문을 하는 동안 "위로 가기"는 화살표만 남겨 보기 칸을 덜 가린다.
+    floatTop.classList.toggle('compact', surveyVisible && narrow.matches);
+    floatTop.classList.toggle('is-hidden', window.scrollY < 300);
+  }
   new IntersectionObserver(([entry]) => {
     surveyVisible = entry.isIntersecting;
-    update();
-  }).observe($('#survey'));
+    updateFloat();
+  }, { rootMargin: '0px 0px -30% 0px' }).observe($('#survey'));
+  window.addEventListener('scroll', updateFloat, { passive: true });
+  narrow.addEventListener('change', updateFloat);
+
+  // 이동한 곳으로 키보드 초점도 옮긴다. 움직임 줄이기 설정이면 바로 이동한다.
+  function jump(event, target, focusEl) {
+    event.preventDefault();
+    target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    focusEl.focus({ preventScroll: true });
+  }
+  floatSurvey.addEventListener('click', (event) => jump(event, $('#survey'), $('#survey-heading')));
+  // "위로 가기"는 기록하지 않는다(luke 요청).
+  floatTop.addEventListener('click', (event) => jump(event, document.body, $('#top')));
+  updateFloat();
 
   window.addEventListener('scroll', () => {
     const depth = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
